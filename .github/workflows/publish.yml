@@ -1,0 +1,87 @@
+name: Publish to npm
+
+# Publishes @elasticemail/elasticemail-client with npm trusted publishing (OIDC): no npm token is stored in the repo.
+# Runs when a GitHub release is published, or manually for an existing tag (re-runs skip a version npm
+# already has). A reviewer approves the run in environment "release".
+# Copied from dev/public-sdk-pipelines github-workflows/js/publish.yml: change it there.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish, e.g. 4.5.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing and provenance
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail: a failing command in a pipe fails the step
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      PKG_DIR: . # the folder npm publishes from
+    steps:
+      - name: Check the tag
+        run: |
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$TAG' is not a release tag (expected e.g. 4.5.0)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Check the tag matches VERSION and package.json
+        run: |
+          version="${TAG#v}"
+          file_version="$(tr -d '[:space:]' < VERSION)"
+          pkg_version="$(node -p "require('./package.json').version")"
+          if [ "$file_version" != "$version" ] || [ "$pkg_version" != "$version" ]; then
+            echo "::error::VERSION says $file_version, package.json says $pkg_version, the tag is $TAG"
+            exit 1
+          fi
+          echo "PKG_VERSION=$version" >> "$GITHUB_ENV"
+          echo "PKG_NAME=$(node -p "require('./package.json').name")" >> "$GITHUB_ENV"
+
+      - name: Check whether npm has this version
+        id: npm
+        run: |
+          npm install -g "npm@^11.5.1" # trusted publishing needs npm 11.5.1 or later
+          if [ "$(npm view "$PKG_NAME@$PKG_VERSION" version 2>/dev/null)" = "$PKG_VERSION" ]; then
+            echo "::notice::$PKG_NAME@$PKG_VERSION is already on npm, nothing to publish"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.npm.outputs.publish == 'true'
+        run: |
+          npm install --no-audit --no-fund # the repo commits no lockfile
+          npm run build
+
+      - name: Publish
+        if: steps.npm.outputs.publish == 'true'
+        working-directory: ${{ env.PKG_DIR }}
+        run: |
+          test "$(node -p "require('./package.json').version")" = "$PKG_VERSION"
+          npm publish --provenance --access public
