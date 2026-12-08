@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ContactsList model module.
  * @module model/ContactsList
- * @version 4.4.0
+ * @version 4.5.0
  */
 class ContactsList {
     /**

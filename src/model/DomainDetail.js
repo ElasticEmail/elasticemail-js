@@ -21,7 +21,7 @@ import TrackingValidationStatus from './TrackingValidationStatus';
 /**
  * The DomainDetail model module.
  * @module model/DomainDetail
- * @version 4.4.0
+ * @version 4.5.0
  */
 class DomainDetail {
     /**

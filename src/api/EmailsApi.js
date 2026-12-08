@@ -23,7 +23,7 @@ import MergeEmailPayload from '../model/MergeEmailPayload';
 /**
 * Emails service.
 * @module api/EmailsApi
-* @version 4.4.0
+* @version 4.5.0
 */
 export default class EmailsApi {
 
@@ -165,12 +165,6 @@ export default class EmailsApi {
      * data is of type: {@link module:model/EmailSend}
      */
     emailsMergefilePost(mergeEmailPayload, opts, callback) {
-      // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): accept the pre-4.4.0
-      // call shape (payload, callback), where the callback came right after the payload.
-      if (typeof opts === 'function') {
-        callback = opts;
-        opts = {};
-      }
       opts = opts || {};
       let postBody = mergeEmailPayload;
       // verify the required parameter 'mergeEmailPayload' is set
@@ -217,12 +211,6 @@ export default class EmailsApi {
      * data is of type: {@link module:model/EmailSend}
      */
     emailsPost(emailMessageData, opts, callback) {
-      // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): accept the pre-4.4.0
-      // call shape (payload, callback), where the callback came right after the payload.
-      if (typeof opts === 'function') {
-        callback = opts;
-        opts = {};
-      }
       opts = opts || {};
       let postBody = emailMessageData;
       // verify the required parameter 'emailMessageData' is set
@@ -269,12 +257,6 @@ export default class EmailsApi {
      * data is of type: {@link module:model/EmailSend}
      */
     emailsTransactionalPost(emailTransactionalMessageData, opts, callback) {
-      // HAND-WRITTEN (4.4.0 back-compat, keep on regeneration): accept the pre-4.4.0
-      // call shape (payload, callback), where the callback came right after the payload.
-      if (typeof opts === 'function') {
-        callback = opts;
-        opts = {};
-      }
       opts = opts || {};
       let postBody = emailTransactionalMessageData;
       // verify the required parameter 'emailTransactionalMessageData' is set

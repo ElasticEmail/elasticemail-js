@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SmtpCredentialsPayload model module.
  * @module model/SmtpCredentialsPayload
- * @version 4.4.0
+ * @version 4.5.0
  */
 class SmtpCredentialsPayload {
     /**

@@ -412,7 +412,7 @@ let apiInstance = new ElasticEmail.ContactsApi();
 let opts = {
   'listName': "listName_example", // String | Name of an existing list to add these contacts to
   'encodingName': "encodingName_example", // String | In what encoding the file is uploaded
-  'fileUrl': "fileUrl_example", // String | Optional url of csv to import
+  'fileUrl': "fileUrl_example", // String | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
   'file': "/path/to/file" // File | 
 };
 apiInstance.contactsImportPost(opts, (error, data, response) => {
@@ -431,7 +431,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listName** | **String**| Name of an existing list to add these contacts to | [optional] 
  **encodingName** | **String**| In what encoding the file is uploaded | [optional] 
- **fileUrl** | **String**| Optional url of csv to import | [optional] 
+ **fileUrl** | **String**| Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. | [optional] 
  **file** | **File**|  | [optional] 
 
 ### Return type
