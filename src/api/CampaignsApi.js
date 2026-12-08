@@ -18,7 +18,7 @@ import Campaign from '../model/Campaign';
 /**
 * Campaigns service.
 * @module api/CampaignsApi
-* @version 4.4.0
+* @version 4.5.0
 */
 export default class CampaignsApi {
 

@@ -19,7 +19,7 @@ import Options from './Options';
 /**
  * The EmailMessageData model module.
  * @module model/EmailMessageData
- * @version 4.4.0
+ * @version 4.5.0
  */
 class EmailMessageData {
     /**

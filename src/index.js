@@ -14,11 +14,15 @@
 
 import ApiClient from './ApiClient';
 import AccessLevel from './model/AccessLevel';
+import Account from './model/Account';
 import AccountStatusEnum from './model/AccountStatusEnum';
+import AccountSummary from './model/AccountSummary';
 import ApiKey from './model/ApiKey';
 import ApiKeyPayload from './model/ApiKeyPayload';
+import BillingDetails from './model/BillingDetails';
 import BodyContentType from './model/BodyContentType';
 import BodyPart from './model/BodyPart';
+import BrandingDetails from './model/BrandingDetails';
 import Campaign from './model/Campaign';
 import CampaignOptions from './model/CampaignOptions';
 import CampaignRecipient from './model/CampaignRecipient';
@@ -63,9 +67,11 @@ import EventsOrderBy from './model/EventsOrderBy';
 import ExportFileFormats from './model/ExportFileFormats';
 import ExportLink from './model/ExportLink';
 import ExportStatus from './model/ExportStatus';
+import FeatureDetails from './model/FeatureDetails';
 import FileInfo from './model/FileInfo';
 import FilePayload from './model/FilePayload';
 import FileUploadResult from './model/FileUploadResult';
+import IdentityDetails from './model/IdentityDetails';
 import InboundPayload from './model/InboundPayload';
 import InboundRoute from './model/InboundRoute';
 import InboundRouteActionType from './model/InboundRouteActionType';
@@ -81,9 +87,11 @@ import MessageCategoryEnum from './model/MessageCategoryEnum';
 import NewApiKey from './model/NewApiKey';
 import NewSmtpCredentials from './model/NewSmtpCredentials';
 import Options from './model/Options';
+import ProfileDetails from './model/ProfileDetails';
 import RecipientEvent from './model/RecipientEvent';
 import Segment from './model/Segment';
 import SegmentPayload from './model/SegmentPayload';
+import SendingDetails from './model/SendingDetails';
 import SmtpCredentials from './model/SmtpCredentials';
 import SmtpCredentialsPayload from './model/SmtpCredentialsPayload';
 import SortOrderItem from './model/SortOrderItem';
@@ -104,6 +112,7 @@ import TemplateType from './model/TemplateType';
 import TrackingType from './model/TrackingType';
 import TrackingValidationStatus from './model/TrackingValidationStatus';
 import TransactionalRecipient from './model/TransactionalRecipient';
+import UsageDetails from './model/UsageDetails';
 import Utm from './model/Utm';
 import VerificationFileResult from './model/VerificationFileResult';
 import VerificationFileResultDetails from './model/VerificationFileResultDetails';
@@ -112,6 +121,8 @@ import Webhook from './model/Webhook';
 import WebhookCreatePayload from './model/WebhookCreatePayload';
 import WebhookDeliveryMethod from './model/WebhookDeliveryMethod';
 import WebhookUpdatePayload from './model/WebhookUpdatePayload';
+import AccountApi from './api/AccountApi';
+import AccountsApi from './api/AccountsApi';
 import CampaignsApi from './api/CampaignsApi';
 import ContactsApi from './api/ContactsApi';
 import DomainsApi from './api/DomainsApi';
@@ -159,7 +170,7 @@ import WebhookApi from './api/WebhookApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.4.0
+* @version 4.5.0
 */
 export {
     /**
@@ -175,10 +186,22 @@ export {
     AccessLevel,
 
     /**
+     * The Account model constructor.
+     * @property {module:model/Account}
+     */
+    Account,
+
+    /**
      * The AccountStatusEnum model constructor.
      * @property {module:model/AccountStatusEnum}
      */
     AccountStatusEnum,
+
+    /**
+     * The AccountSummary model constructor.
+     * @property {module:model/AccountSummary}
+     */
+    AccountSummary,
 
     /**
      * The ApiKey model constructor.
@@ -193,6 +216,12 @@ export {
     ApiKeyPayload,
 
     /**
+     * The BillingDetails model constructor.
+     * @property {module:model/BillingDetails}
+     */
+    BillingDetails,
+
+    /**
      * The BodyContentType model constructor.
      * @property {module:model/BodyContentType}
      */
@@ -203,6 +232,12 @@ export {
      * @property {module:model/BodyPart}
      */
     BodyPart,
+
+    /**
+     * The BrandingDetails model constructor.
+     * @property {module:model/BrandingDetails}
+     */
+    BrandingDetails,
 
     /**
      * The Campaign model constructor.
@@ -469,6 +504,12 @@ export {
     ExportStatus,
 
     /**
+     * The FeatureDetails model constructor.
+     * @property {module:model/FeatureDetails}
+     */
+    FeatureDetails,
+
+    /**
      * The FileInfo model constructor.
      * @property {module:model/FileInfo}
      */
@@ -485,6 +526,12 @@ export {
      * @property {module:model/FileUploadResult}
      */
     FileUploadResult,
+
+    /**
+     * The IdentityDetails model constructor.
+     * @property {module:model/IdentityDetails}
+     */
+    IdentityDetails,
 
     /**
      * The InboundPayload model constructor.
@@ -577,6 +624,12 @@ export {
     Options,
 
     /**
+     * The ProfileDetails model constructor.
+     * @property {module:model/ProfileDetails}
+     */
+    ProfileDetails,
+
+    /**
      * The RecipientEvent model constructor.
      * @property {module:model/RecipientEvent}
      */
@@ -593,6 +646,12 @@ export {
      * @property {module:model/SegmentPayload}
      */
     SegmentPayload,
+
+    /**
+     * The SendingDetails model constructor.
+     * @property {module:model/SendingDetails}
+     */
+    SendingDetails,
 
     /**
      * The SmtpCredentials model constructor.
@@ -715,6 +774,12 @@ export {
     TransactionalRecipient,
 
     /**
+     * The UsageDetails model constructor.
+     * @property {module:model/UsageDetails}
+     */
+    UsageDetails,
+
+    /**
      * The Utm model constructor.
      * @property {module:model/Utm}
      */
@@ -761,6 +826,18 @@ export {
      * @property {module:model/WebhookUpdatePayload}
      */
     WebhookUpdatePayload,
+
+    /**
+    * The AccountApi service constructor.
+    * @property {module:api/AccountApi}
+    */
+    AccountApi,
+
+    /**
+    * The AccountsApi service constructor.
+    * @property {module:api/AccountsApi}
+    */
+    AccountsApi,
 
     /**
     * The CampaignsApi service constructor.

@@ -25,7 +25,7 @@ import ExportStatus from '../model/ExportStatus';
 /**
 * Contacts service.
 * @module api/ContactsApi
-* @version 4.4.0
+* @version 4.5.0
 */
 export default class ContactsApi {
 
@@ -364,7 +364,7 @@ export default class ContactsApi {
      * @param {Object} opts Optional parameters
      * @param {String} [listName] Name of an existing list to add these contacts to
      * @param {String} [encodingName] In what encoding the file is uploaded
-     * @param {String} [fileUrl] Optional url of csv to import
+     * @param {String} [fileUrl] Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
      * @param {File} [file] 
      * @param {module:api/ContactsApi~contactsImportPostCallback} callback The callback function, accepting three arguments: error, data, response
      */
