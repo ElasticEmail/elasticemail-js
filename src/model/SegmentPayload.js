@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SegmentPayload model module.
  * @module model/SegmentPayload
- * @version 4.5.0
+ * @version 4.5.1
  */
 class SegmentPayload {
     /**

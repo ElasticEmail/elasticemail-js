@@ -19,7 +19,7 @@ import LogStatusSummary from '../model/LogStatusSummary';
 /**
 * Statistics service.
 * @module api/StatisticsApi
-* @version 4.5.0
+* @version 4.5.1
 */
 export default class StatisticsApi {
 

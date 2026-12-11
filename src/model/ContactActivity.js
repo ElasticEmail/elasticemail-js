@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ContactActivity model module.
  * @module model/ContactActivity
- * @version 4.5.0
+ * @version 4.5.1
  */
 class ContactActivity {
     /**

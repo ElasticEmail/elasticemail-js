@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The BillingDetails model module.
  * @module model/BillingDetails
- * @version 4.5.0
+ * @version 4.5.1
  */
 class BillingDetails {
     /**

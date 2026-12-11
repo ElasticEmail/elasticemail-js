@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The WebhookUpdatePayload model module.
  * @module model/WebhookUpdatePayload
- * @version 4.5.0
+ * @version 4.5.1
  */
 class WebhookUpdatePayload {
     /**

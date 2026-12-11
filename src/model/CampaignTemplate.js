@@ -17,7 +17,7 @@ import Utm from './Utm';
 /**
  * The CampaignTemplate model module.
  * @module model/CampaignTemplate
- * @version 4.5.0
+ * @version 4.5.1
  */
 class CampaignTemplate {
     /**

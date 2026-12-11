@@ -19,7 +19,7 @@ import Options from './Options';
 /**
  * The MergeEmailPayload model module.
  * @module model/MergeEmailPayload
- * @version 4.5.0
+ * @version 4.5.1
  */
 class MergeEmailPayload {
     /**

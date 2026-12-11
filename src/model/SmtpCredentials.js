@@ -17,7 +17,7 @@ import AccessLevel from './AccessLevel';
 /**
  * The SmtpCredentials model module.
  * @module model/SmtpCredentials
- * @version 4.5.0
+ * @version 4.5.1
  */
 class SmtpCredentials {
     /**
