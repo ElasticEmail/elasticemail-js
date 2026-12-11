@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The FileUploadResult model module.
  * @module model/FileUploadResult
- * @version 4.5.1
+ * @version 4.5.2
  */
 class FileUploadResult {
     /**

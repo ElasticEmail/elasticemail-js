@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The AccountSummary model module.
  * @module model/AccountSummary
- * @version 4.5.1
+ * @version 4.5.2
  */
 class AccountSummary {
     /**

@@ -170,7 +170,7 @@ import WebhookApi from './api/WebhookApi';
 * </pre>
 * </p>
 * @module index
-* @version 4.5.1
+* @version 4.5.2
 */
 export {
     /**

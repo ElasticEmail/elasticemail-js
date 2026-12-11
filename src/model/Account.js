@@ -23,7 +23,7 @@ import UsageDetails from './UsageDetails';
 /**
  * The Account model module.
  * @module model/Account
- * @version 4.5.1
+ * @version 4.5.2
  */
 class Account {
     /**

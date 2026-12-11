@@ -19,7 +19,7 @@ import SegmentPayload from '../model/SegmentPayload';
 /**
 * Segments service.
 * @module api/SegmentsApi
-* @version 4.5.1
+* @version 4.5.2
 */
 export default class SegmentsApi {
 

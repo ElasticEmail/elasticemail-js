@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The BrandingDetails model module.
  * @module model/BrandingDetails
- * @version 4.5.1
+ * @version 4.5.2
  */
 class BrandingDetails {
     /**

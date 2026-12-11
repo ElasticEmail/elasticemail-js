@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ExportLink model module.
  * @module model/ExportLink
- * @version 4.5.1
+ * @version 4.5.2
  */
 class ExportLink {
     /**

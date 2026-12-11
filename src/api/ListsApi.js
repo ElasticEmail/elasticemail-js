@@ -22,7 +22,7 @@ import ListUpdatePayload from '../model/ListUpdatePayload';
 /**
 * Lists service.
 * @module api/ListsApi
-* @version 4.5.1
+* @version 4.5.2
 */
 export default class ListsApi {
 
