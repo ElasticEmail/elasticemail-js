@@ -18,7 +18,7 @@ import AccountSummary from '../model/AccountSummary';
 /**
 * Accounts service.
 * @module api/AccountsApi
-* @version 4.5.0
+* @version 4.5.1
 */
 export default class AccountsApi {
 

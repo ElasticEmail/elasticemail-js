@@ -18,7 +18,7 @@ import Account from '../model/Account';
 /**
 * Account service.
 * @module api/AccountApi
-* @version 4.5.0
+* @version 4.5.1
 */
 export default class AccountApi {
 

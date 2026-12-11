@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SubaccountEmailCreditsPayload model module.
  * @module model/SubaccountEmailCreditsPayload
- * @version 4.5.0
+ * @version 4.5.1
  */
 class SubaccountEmailCreditsPayload {
     /**

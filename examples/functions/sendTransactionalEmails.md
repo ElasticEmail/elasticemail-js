@@ -96,8 +96,8 @@ const callback = (error, data, response) => {
     if (error) {
         console.error(error);
     } else {
-        console.log('API called successfully.');
-        console.log(`Email sent. TransactionID: ${data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+        console.log(`Email sent. TransactionID: ${data.TransactionID}`);
+        console.log(`Idempotency-Key: ${idempotencyKey}`);
     }
 };
 ```
@@ -153,8 +153,8 @@ const callback = (error, data, response) => {
     if (error) {
         console.error(error);
     } else {
-        console.log('API called successfully.');
-        console.log(`Email sent. TransactionID: ${data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+        console.log(`Email sent. TransactionID: ${data.TransactionID}`);
+        console.log(`Idempotency-Key: ${idempotencyKey}`);
     }
 };
 emailsApi.emailsTransactionalPost(emailData, { idempotencyKey }, callback);

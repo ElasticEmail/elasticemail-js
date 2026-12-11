@@ -19,7 +19,7 @@ import FileInfo from './FileInfo';
 /**
  * The EmailData model module.
  * @module model/EmailData
- * @version 4.5.0
+ * @version 4.5.1
  */
 class EmailData {
     /**

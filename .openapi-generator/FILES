@@ -254,14 +254,3 @@ src/model/Webhook.js
 src/model/WebhookCreatePayload.js
 src/model/WebhookDeliveryMethod.js
 src/model/WebhookUpdatePayload.js
-test/api/AccountApi.spec.js
-test/api/AccountsApi.spec.js
-test/model/Account.spec.js
-test/model/AccountSummary.spec.js
-test/model/BillingDetails.spec.js
-test/model/BrandingDetails.spec.js
-test/model/FeatureDetails.spec.js
-test/model/IdentityDetails.spec.js
-test/model/ProfileDetails.spec.js
-test/model/SendingDetails.spec.js
-test/model/UsageDetails.spec.js

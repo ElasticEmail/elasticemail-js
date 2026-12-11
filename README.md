@@ -14,6 +14,7 @@ The official JavaScript / Node.js client library for the [Elastic Email](https:/
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D%207-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![API](https://img.shields.io/badge/API-v4-0A7BBB)](https://elasticemail.com/developers/api-documentation/rest-api)
 [![OpenAPI Generator](https://img.shields.io/badge/generated%20by-OpenAPI%20Generator-6BA539?logo=openapiinitiative&logoColor=white)](https://openapi-generator.tech)
+[![MCP](https://img.shields.io/badge/MCP-compatible-5A45FF)](#use-with-ai-agents)
 [![License: MIT](https://img.shields.io/github/license/ElasticEmail/elasticemail-js?color=yellow)](LICENSE)
 
 [![Latest release](https://img.shields.io/github/v/release/ElasticEmail/elasticemail-js?logo=github&label=release)](https://github.com/ElasticEmail/elasticemail-js/releases)
@@ -21,6 +22,7 @@ The official JavaScript / Node.js client library for the [Elastic Email](https:/
 [![Open issues](https://img.shields.io/github/issues/ElasticEmail/elasticemail-js?logo=github)](https://github.com/ElasticEmail/elasticemail-js/issues)
 [![GitHub stars](https://img.shields.io/github/stars/ElasticEmail/elasticemail-js?style=flat&logo=github)](https://github.com/ElasticEmail/elasticemail-js/stargazers)
 
+[What it does](#what-it-does) •
 [Installation](#installation) •
 [Quick start](#quick-start) •
 [Examples](#more-examples) •
@@ -33,7 +35,31 @@ The official JavaScript / Node.js client library for the [Elastic Email](https:/
 ---
 <!-- END GENERATED:header -->
 
-## Features
+<p align="center">
+  <img src=".github/quickstart.gif" alt="Sending a transactional email and loading delivery statistics with the Elastic Email JavaScript SDK" width="820" />
+</p>
+
+## What it does
+
+Elastic Email sends email for businesses: the receipts, password resets and other messages an app sends one at a time, and the newsletters and campaigns that go out to a whole contact list.
+
+This library lets your own software use Elastic Email without anyone opening the Elastic Email app. It could send an order confirmation the moment someone buys, add every new sign-up to a mailing list, pause a campaign when a product sells out, or put last week's open and click numbers on your company dashboard.
+
+You'll need an Elastic Email account with an API key, and someone comfortable writing JavaScript. If you'd rather have an AI assistant such as Claude do this work, see [Use with AI agents](#use-with-ai-agents). That route needs no programming.
+
+## What you can do
+
+You can send one email or thousands, with your own content or a saved template, and attach files. Every send gets a transaction ID that you can use later to see what happened to it.
+
+Contacts can be added, updated, imported from a CSV file and exported. You can group them into lists, or into segments that follow a rule, such as everyone who opened an email in the last 30 days. Campaigns go out to those lists and segments, and you can schedule them, pause them or split-test versions against each other.
+
+Statistics show how many emails were delivered, opened, clicked or bounced, for the whole account or for one campaign, and the event log has the same detail for each message. Addresses that bounced or unsubscribed go on a suppression list, so you don't email them again by mistake. You can also check that addresses are valid before you send to them.
+
+Elastic Email can tell your software when something happens to a message, such as a delivery, an open or a bounce, by posting it to a web address you choose (a webhook). Email that arrives at your domain can be forwarded or passed to your server too.
+
+Setup is covered as well: verifying your sending domains, managing API keys, and running sub-accounts for clients or teams.
+
+### For JavaScript developers
 
 - **Transactional and bulk email.** Send single messages, bulk campaigns or CSV merge-file sends.
 - **Safe retries.** Add an optional `Idempotency-Key` to a send so a retried request never delivers the same email twice.
@@ -45,6 +71,14 @@ The official JavaScript / Node.js client library for the [Elastic Email](https:/
 - **Statistics, events and suppressions.** Track delivery, bounces, complaints and unsubscribes.
 - **Subaccounts and security.** Manage subaccounts and API keys.
 - **Node.js and browsers.** Built on [superagent](https://github.com/ladjs/superagent), so it runs in Node.js and in bundlers such as webpack or browserify.
+
+## How it works
+
+<p align="center">
+  <img src=".github/how-it-works.svg" alt="Your app calls the Elastic Email REST API through this SDK, AI agents use the hosted MCP server, and Elastic Email posts message events to your webhook endpoint" width="900" />
+</p>
+
+Your program talks to Elastic Email through this library, using an API key. AI assistants such as Claude can do many of the same things through the Elastic Email MCP server. When something happens to a message you sent, Elastic Email can post the news straight to your server as a webhook, or your program can read it from the event log later. Webhooks can be signed, so your server can check they really came from Elastic Email.
 
 ## Requirements
 
@@ -278,6 +312,17 @@ Function ||
 | --- | --- | --- |
 | `apikey` | `X-ElasticEmail-ApiKey` | All standard API calls |
 | `ApiKeyAuthCustomBranding` | `X-Auth-Token` | Custom-branding (white-label) accounts |
+
+## Use with AI agents
+
+Elastic Email hosts an MCP server at `https://mcp.elasticemail.com`. Connect Claude, Cursor, VS Code or another MCP client to it and sign in with your Elastic Email account, or send an API key in the `X-Auth-Token` header. The assistant can then send email, manage contacts, lists, segments and campaigns, and read campaign statistics for you. Setup for each client is in [elasticemail-mcp-server](https://github.com/ElasticEmail/elasticemail-mcp-server).
+
+Things to ask an agent once it's connected:
+
+- "How did my campaigns do this month? Rank them by click rate."
+- "Add jane@example.com and tom@example.com to the Newsletter list."
+- "Send a test of the Spring Sale template to me at me@example.com."
+- "Pause the Black Friday campaign and tell me how many people it has reached so far."
 
 ## API limits
 
@@ -555,7 +600,7 @@ The SDK follows the Elastic Email API v4. Package versions are listed on [npm](h
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.5.0
+- SDK version: 4.5.1
 - Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.JavascriptClientCodegen`
 

@@ -17,7 +17,7 @@ import ConsentTracking from './ConsentTracking';
 /**
  * The ConsentData model module.
  * @module model/ConsentData
- * @version 4.5.0
+ * @version 4.5.1
  */
 class ConsentData {
     /**

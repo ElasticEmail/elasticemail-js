@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SendingDetails model module.
  * @module model/SendingDetails
- * @version 4.5.0
+ * @version 4.5.1
  */
 class SendingDetails {
     /**

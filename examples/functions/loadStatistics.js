@@ -17,18 +17,23 @@ apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
  */
 
 const statisticsApi = new ElasticEmail.StatisticsApi();
-const fromDate = new Date('2022-01-17').toJSON();
-const toDate = new Date('2022-04-17').toJSON();
+const fromDate = new Date('2026-11-01T00:00:00Z').toJSON();
+const toDate = new Date('2026-11-30T00:00:00Z').toJSON();
 const options = {
-    to: toDate
+    to: toDate // optional
 };
 
 const callback = (error, data, response) => {
     if (error) {
         console.error(error);
     } else {
-        console.log('API called successfully.');
-        console.log(JSON.stringify(data));
+        console.log('Statistics from 2026-11-01 to 2026-11-30');
+        console.log(`Recipients: ${data.Recipients}`);
+        console.log(`Delivered: ${data.Delivered}`);
+        console.log(`Opened: ${data.Opened}`);
+        console.log(`Clicked: ${data.Clicked}`);
+        console.log(`Bounced: ${data.Bounced}`);
+        console.log(`Unsubscribed: ${data.Unsubscribed}`);
     }
 };
 statisticsApi.statisticsGet(fromDate, options, callback); 

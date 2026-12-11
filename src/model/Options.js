@@ -17,7 +17,7 @@ import EncodingType from './EncodingType';
 /**
  * The Options model module.
  * @module model/Options
- * @version 4.5.0
+ * @version 4.5.1
  */
 class Options {
     /**

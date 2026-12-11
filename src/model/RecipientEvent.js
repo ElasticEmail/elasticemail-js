@@ -18,7 +18,7 @@ import MessageCategory from './MessageCategory';
 /**
  * The RecipientEvent model module.
  * @module model/RecipientEvent
- * @version 4.5.0
+ * @version 4.5.1
  */
 class RecipientEvent {
     /**

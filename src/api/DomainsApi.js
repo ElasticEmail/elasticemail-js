@@ -21,7 +21,7 @@ import DomainUpdatePayload from '../model/DomainUpdatePayload';
 /**
 * Domains service.
 * @module api/DomainsApi
-* @version 4.5.0
+* @version 4.5.1
 */
 export default class DomainsApi {
 

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The TransactionalRecipient model module.
  * @module model/TransactionalRecipient
- * @version 4.5.0
+ * @version 4.5.1
  */
 class TransactionalRecipient {
     /**

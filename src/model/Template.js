@@ -19,7 +19,7 @@ import TemplateType from './TemplateType';
 /**
  * The Template model module.
  * @module model/Template
- * @version 4.5.0
+ * @version 4.5.1
  */
 class Template {
     /**

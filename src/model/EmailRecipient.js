@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The EmailRecipient model module.
  * @module model/EmailRecipient
- * @version 4.5.0
+ * @version 4.5.1
  */
 class EmailRecipient {
     /**

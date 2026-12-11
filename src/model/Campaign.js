@@ -20,7 +20,7 @@ import CampaignTemplate from './CampaignTemplate';
 /**
  * The Campaign model module.
  * @module model/Campaign
- * @version 4.5.0
+ * @version 4.5.1
  */
 class Campaign {
     /**
