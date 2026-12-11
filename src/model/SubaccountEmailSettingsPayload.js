@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SubaccountEmailSettingsPayload model module.
  * @module model/SubaccountEmailSettingsPayload
- * @version 4.5.1
+ * @version 4.5.2
  */
 class SubaccountEmailSettingsPayload {
     /**

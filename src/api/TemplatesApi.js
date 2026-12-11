@@ -21,7 +21,7 @@ import TemplateType from '../model/TemplateType';
 /**
 * Templates service.
 * @module api/TemplatesApi
-* @version 4.5.1
+* @version 4.5.2
 */
 export default class TemplatesApi {
 

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The FileInfo model module.
  * @module model/FileInfo
- * @version 4.5.1
+ * @version 4.5.2
  */
 class FileInfo {
     /**

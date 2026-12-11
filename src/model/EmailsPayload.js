@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The EmailsPayload model module.
  * @module model/EmailsPayload
- * @version 4.5.1
+ * @version 4.5.2
  */
 class EmailsPayload {
     /**

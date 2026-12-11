@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The LogStatusSummary model module.
  * @module model/LogStatusSummary
- * @version 4.5.1
+ * @version 4.5.2
  */
 class LogStatusSummary {
     /**

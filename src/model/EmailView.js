@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The EmailView model module.
  * @module model/EmailView
- * @version 4.5.1
+ * @version 4.5.2
  */
 class EmailView {
     /**

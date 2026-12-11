@@ -19,7 +19,7 @@ import VerificationStatus from './VerificationStatus';
 /**
  * The VerificationFileResultDetails model module.
  * @module model/VerificationFileResultDetails
- * @version 4.5.1
+ * @version 4.5.2
  */
 class VerificationFileResultDetails {
     /**

@@ -19,7 +19,7 @@ import FilePayload from '../model/FilePayload';
 /**
 * Files service.
 * @module api/FilesApi
-* @version 4.5.1
+* @version 4.5.2
 */
 export default class FilesApi {
 

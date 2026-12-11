@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The DKIMRecord model module.
  * @module model/DKIMRecord
- * @version 4.5.1
+ * @version 4.5.2
  */
 class DKIMRecord {
     /**

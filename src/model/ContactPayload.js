@@ -18,7 +18,7 @@ import ContactStatus from './ContactStatus';
 /**
  * The ContactPayload model module.
  * @module model/ContactPayload
- * @version 4.5.1
+ * @version 4.5.2
  */
 class ContactPayload {
     /**

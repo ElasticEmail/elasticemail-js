@@ -17,7 +17,7 @@ import BodyContentType from './BodyContentType';
 /**
  * The BodyPart model module.
  * @module model/BodyPart
- * @version 4.5.1
+ * @version 4.5.2
  */
 class BodyPart {
     /**

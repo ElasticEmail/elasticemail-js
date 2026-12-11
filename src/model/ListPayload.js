@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ListPayload model module.
  * @module model/ListPayload
- * @version 4.5.1
+ * @version 4.5.2
  */
 class ListPayload {
     /**

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The Suppression model module.
  * @module model/Suppression
- * @version 4.5.1
+ * @version 4.5.2
  */
 class Suppression {
     /**

@@ -18,7 +18,7 @@ import TemplateScope from './TemplateScope';
 /**
  * The TemplatePayload model module.
  * @module model/TemplatePayload
- * @version 4.5.1
+ * @version 4.5.2
  */
 class TemplatePayload {
     /**
