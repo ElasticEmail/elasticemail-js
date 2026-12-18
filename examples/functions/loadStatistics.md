@@ -49,7 +49,7 @@ First you need to specify a date range:
 - from date
 - to date – optional
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/statisticsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/statistics/load-account-statistics
 
 ```javascript
 const fromDate = new Date('2026-11-01T00:00:00Z').toJSON();
@@ -61,20 +61,20 @@ const options = {
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display the date range and the main counters.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display the date range and the main counters.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('Statistics from 2026-11-01 to 2026-11-30');
-        console.log(`Recipients: ${data.Recipients}`);
-        console.log(`Delivered: ${data.Delivered}`);
-        console.log(`Opened: ${data.Opened}`);
-        console.log(`Clicked: ${data.Clicked}`);
-        console.log(`Bounced: ${data.Bounced}`);
-        console.log(`Unsubscribed: ${data.Unsubscribed}`);
+        console.log(`Recipients: ${data.data.Recipients}`);
+        console.log(`Delivered: ${data.data.Delivered}`);
+        console.log(`Opened: ${data.data.Opened}`);
+        console.log(`Clicked: ${data.data.Clicked}`);
+        console.log(`Bounced: ${data.data.Bounced}`);
+        console.log(`Unsubscribed: ${data.data.Unsubscribed}`);
     }
 };
 ```
@@ -109,15 +109,15 @@ const options = {
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('Statistics from 2026-11-01 to 2026-11-30');
-        console.log(`Recipients: ${data.Recipients}`);
-        console.log(`Delivered: ${data.Delivered}`);
-        console.log(`Opened: ${data.Opened}`);
-        console.log(`Clicked: ${data.Clicked}`);
-        console.log(`Bounced: ${data.Bounced}`);
-        console.log(`Unsubscribed: ${data.Unsubscribed}`);
+        console.log(`Recipients: ${data.data.Recipients}`);
+        console.log(`Delivered: ${data.data.Delivered}`);
+        console.log(`Opened: ${data.data.Opened}`);
+        console.log(`Clicked: ${data.data.Clicked}`);
+        console.log(`Bounced: ${data.data.Bounced}`);
+        console.log(`Unsubscribed: ${data.data.Unsubscribed}`);
     }
 };
 statisticsApi.statisticsGet(fromDate, options, callback); 

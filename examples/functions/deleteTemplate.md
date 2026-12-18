@@ -47,7 +47,7 @@ const templatesApi = new ElasticEmail.TemplatesApi();
 
 To delete a template you need to specfiy it's name:
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesByNameDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/delete-template
 
 ```javascript
 const templateName = "hello_template";
@@ -55,12 +55,12 @@ const templateName = "hello_template";
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and name and template type of a template.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and name and template type of a template.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Template deleted.');
@@ -68,10 +68,10 @@ const callback = (error, data, response) => {
 };
 ```
 
-And finally, call `templatesByNameDelete` method from the API to delete a template: 
+And finally, call `templatesByTemplatenameDelete` method from the API to delete a template: 
 
 ```javascript
-templatesApi.templatesByNameDelete(templateName, callback);
+templatesApi.templatesByTemplatenameDelete(templateName, {}, callback);
 ```
 
 
@@ -93,13 +93,13 @@ const templatesApi = new ElasticEmail.TemplatesApi();
 const templateName = 'My new template';
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Template deleted.');
     }
 };
-templatesApi.templatesByNameDelete(templateName, callback);
+templatesApi.templatesByTemplatenameDelete(templateName, {}, callback);
 ```
 
 ## Run the code

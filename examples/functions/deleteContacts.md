@@ -47,7 +47,7 @@ const contactsApi = new ElasticEmail.ContactsApi();
 
 Create an object with an array of email addresses of the contacts to delete. To delete a single contact, see [deleteContact](deleteContact.md).
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsDeletePost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/delete-contacts
 
 ```javascript
 const contacts = {
@@ -57,12 +57,12 @@ const contacts = {
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts deleted.');
@@ -73,7 +73,7 @@ const callback = (error, data, response) => {
 And finally, call `contactsDeletePost` method from the API to delete contacts: 
 
 ```javascript
-contactsApi.contactsDeletePost(contacts, callback);
+contactsApi.contactsDeletePost(contacts, {}, callback);
 ```
 
 
@@ -98,13 +98,13 @@ const contacts = {
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts deleted.');
     }
 };
-contactsApi.contactsDeletePost(contacts, callback);
+contactsApi.contactsDeletePost(contacts, {}, callback);
 ```
 
 ## Run the code

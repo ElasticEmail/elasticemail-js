@@ -47,7 +47,7 @@ const listsApi = new ElasticEmail.ListsApi();
 
 The only thing needed is a list name.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/listsByNameGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/lists/get-list
 
 ```javascript
 const listName = 'Best contacts';
@@ -55,24 +55,24 @@ const listName = 'Best contacts';
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and `ListName` and `PublicListID`. Other fields returned are: `DateAdded` and `AllowUnsubscribe`.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and `Name` and `PublicListID`. Other fields returned are: `DateAdded` and `AllowUnsubscribe`.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('List loaded', data.ListName);
-        console.log('PublicListID', data.PublicListID);
+        console.log('List loaded', data.data.Name);
+        console.log('PublicListID', data.data.PublicListID);
     }
 };
 ```
 
-And finally, call `listsByNameGet` method from the API to load list details: 
+And finally, call `listsByListnameGet` method from the API to load list details: 
 
 ```javascript
-listsApi.listsByNameGet(listName, callback);
+listsApi.listsByListnameGet(listName, {}, callback);
 ```
 
 
@@ -96,14 +96,14 @@ const listName = 'Best contacts';
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('List loaded', data.ListName);
-        console.log('PublicListID', data.PublicListID);
+        console.log('List loaded', data.data.Name);
+        console.log('PublicListID', data.data.PublicListID);
     }
 };
-listsApi.listsByNameGet(listName, callback);
+listsApi.listsByListnameGet(listName, {}, callback);
 ```
 
 ## Run the code

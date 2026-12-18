@@ -1,24 +1,24 @@
 # ElasticEmail.StatisticsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**statisticsCampaignsByNameGet**](StatisticsApi.md#statisticsCampaignsByNameGet) | **GET** /statistics/campaigns/{name} | Load Campaign Stats
-[**statisticsCampaignsGet**](StatisticsApi.md#statisticsCampaignsGet) | **GET** /statistics/campaigns | Load Campaigns Stats
-[**statisticsChannelsByNameGet**](StatisticsApi.md#statisticsChannelsByNameGet) | **GET** /statistics/channels/{name} | Load Channel Stats
-[**statisticsChannelsGet**](StatisticsApi.md#statisticsChannelsGet) | **GET** /statistics/channels | Load Channels Stats
-[**statisticsGet**](StatisticsApi.md#statisticsGet) | **GET** /statistics | Load Statistics
+[**statisticsCampaignsByNameGet**](StatisticsApi.md#statisticsCampaignsByNameGet) | **GET** /statistics/campaigns/{name} | Load Campaign Statistics
+[**statisticsCampaignsGet**](StatisticsApi.md#statisticsCampaignsGet) | **GET** /statistics/campaigns | List Campaign Statistics
+[**statisticsChannelsByNameGet**](StatisticsApi.md#statisticsChannelsByNameGet) | **GET** /statistics/channels/{name} | Load Channel Statistics
+[**statisticsChannelsGet**](StatisticsApi.md#statisticsChannelsGet) | **GET** /statistics/channels | List Channel Statistics
+[**statisticsGet**](StatisticsApi.md#statisticsGet) | **GET** /statistics | Load Account Statistics
 
 
 
 ## statisticsCampaignsByNameGet
 
-> ChannelLogStatusSummary statisticsCampaignsByNameGet(name)
+> ChannelStatisticsSummaryApi5Envelope statisticsCampaignsByNameGet(name, opts)
 
-Load Campaign Stats
+Load Campaign Statistics
 
-Retrieve stats of an existing campaign. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one campaign. Required Access Level: ViewChannels
 
 ### Example
 
@@ -32,8 +32,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.StatisticsApi();
-let name = "name_example"; // String | The name of the campaign to get.
-apiInstance.statisticsCampaignsByNameGet(name, (error, data, response) => {
+let name = "name_example"; // String | Name of the campaign to retrieve.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.statisticsCampaignsByNameGet(name, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -47,11 +50,12 @@ apiInstance.statisticsCampaignsByNameGet(name, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| The name of the campaign to get. | 
+ **name** | **String**| Name of the campaign to retrieve. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -60,16 +64,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## statisticsCampaignsGet
 
-> [ChannelLogStatusSummary] statisticsCampaignsGet(opts)
+> ChannelStatisticsSummaryListApi5Envelope statisticsCampaignsGet(opts)
 
-Load Campaigns Stats
+List Campaign Statistics
 
-Returns a list of your Campaigns&#39; stats. Required Access Level: ViewChannels
+Returns statistics for the account&#39;s campaigns. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 
@@ -84,8 +88,9 @@ apikey.apiKey = 'YOUR API KEY';
 
 let apiInstance = new ElasticEmail.StatisticsApi();
 let opts = {
-  'limit': 100, // Number | Maximum number of returned items.
-  'offset': 20 // Number | How many items should be returned ahead.
+  'limit': 50, // Number | How many campaign statistics to return.
+  'offset': 0, // Number | How many campaign statistics to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
 apiInstance.statisticsCampaignsGet(opts, (error, data, response) => {
   if (error) {
@@ -101,12 +106,13 @@ apiInstance.statisticsCampaignsGet(opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **Number**| Maximum number of returned items. | [optional] 
- **offset** | **Number**| How many items should be returned ahead. | [optional] 
+ **limit** | **Number**| How many campaign statistics to return. | [optional] [default to 50]
+ **offset** | **Number**| How many campaign statistics to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**[ChannelLogStatusSummary]**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -115,16 +121,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## statisticsChannelsByNameGet
 
-> ChannelLogStatusSummary statisticsChannelsByNameGet(name)
+> ChannelStatisticsSummaryApi5Envelope statisticsChannelsByNameGet(name, opts)
 
-Load Channel Stats
+Load Channel Statistics
 
-Retrieve an existing channel stats. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one named channel. Required Access Level: ViewChannels
 
 ### Example
 
@@ -138,8 +144,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.StatisticsApi();
-let name = "name_example"; // String | The name of the channel to get.
-apiInstance.statisticsChannelsByNameGet(name, (error, data, response) => {
+let name = "name_example"; // String | Name of the channel to retrieve.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.statisticsChannelsByNameGet(name, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -153,11 +162,12 @@ apiInstance.statisticsChannelsByNameGet(name, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| The name of the channel to get. | 
+ **name** | **String**| Name of the channel to retrieve. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -166,16 +176,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## statisticsChannelsGet
 
-> [ChannelLogStatusSummary] statisticsChannelsGet(opts)
+> ChannelStatisticsSummaryListApi5Envelope statisticsChannelsGet(opts)
 
-Load Channels Stats
+List Channel Statistics
 
-Returns a list of your Channels&#39; stats. Required Access Level: ViewChannels
+Returns statistics for the account&#39;s active non-campaign channels. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 
@@ -190,8 +200,9 @@ apikey.apiKey = 'YOUR API KEY';
 
 let apiInstance = new ElasticEmail.StatisticsApi();
 let opts = {
-  'limit': 100, // Number | Maximum number of returned items.
-  'offset': 20 // Number | How many items should be returned ahead.
+  'limit': 50, // Number | How many channel statistics to return.
+  'offset': 0, // Number | How many channel statistics to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
 apiInstance.statisticsChannelsGet(opts, (error, data, response) => {
   if (error) {
@@ -207,12 +218,13 @@ apiInstance.statisticsChannelsGet(opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **Number**| Maximum number of returned items. | [optional] 
- **offset** | **Number**| How many items should be returned ahead. | [optional] 
+ **limit** | **Number**| How many channel statistics to return. | [optional] [default to 50]
+ **offset** | **Number**| How many channel statistics to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**[ChannelLogStatusSummary]**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -221,16 +233,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## statisticsGet
 
-> LogStatusSummary statisticsGet(from, opts)
+> StatisticsSummaryApi5Envelope statisticsGet(from, opts)
 
-Load Statistics
+Load Account Statistics
 
-Returns basic statistics. Required Access Level: ViewReports
+Returns aggregate account statistics for whole UTC calendar days from from through to, inclusive. When to is omitted, the range ends on the current UTC day. Required Access Level: ViewReports
 
 ### Example
 
@@ -244,9 +256,10 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.StatisticsApi();
-let from = new Date("2013-10-20T19:20:30+01:00"); // Date | Starting date for search in YYYY-MM-DDThh:mm:ss format.
+let from = new Date("2013-10-20T19:20:30+01:00"); // Date | UTC date and time. Its UTC calendar day is included as the first day in the range.
 let opts = {
-  'to': new Date("2013-10-20T19:20:30+01:00") // Date | Ending date for search in YYYY-MM-DDThh:mm:ss format.
+  'to': new Date("2013-10-20T19:20:30+01:00"), // Date | Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
 apiInstance.statisticsGet(from, opts, (error, data, response) => {
   if (error) {
@@ -262,12 +275,13 @@ apiInstance.statisticsGet(from, opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **from** | **Date**| Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **Date**| Ending date for search in YYYY-MM-DDThh:mm:ss format. | [optional] 
+ **from** | **Date**| UTC date and time. Its UTC calendar day is included as the first day in the range. | 
+ **to** | **Date**| Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from. | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**LogStatusSummary**](LogStatusSummary.md)
+[**StatisticsSummaryApi5Envelope**](StatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -276,5 +290,5 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 

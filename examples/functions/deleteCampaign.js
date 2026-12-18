@@ -20,10 +20,10 @@ const campaignName = "hello campaign";
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Campaign deleted.');
     }
 };
-campaignsApi.campaignsByNameDelete(campaignName, callback);
+campaignsApi.campaignsByCampaignnameDelete(campaignName, {}, callback);

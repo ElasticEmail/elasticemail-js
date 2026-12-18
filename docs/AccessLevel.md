@@ -3,8 +3,6 @@
 ## Enum
 
 
-* `None` (value: `"None"`)
-
 * `ViewAccount` (value: `"ViewAccount"`)
 
 * `ViewContacts` (value: `"ViewContacts"`)

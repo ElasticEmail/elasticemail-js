@@ -28,7 +28,7 @@ if (!fs.existsSync(invoicePath)) {
     console.log(`Attachment file not found: ${invoicePath}. Skipping send.`);
     process.exit(0);
 }
-const binData = fs.readFileSync(invoicePath);
+const attachments = [fs.createReadStream(invoicePath)];
 
 const emailData = {
     Recipients: {
@@ -37,7 +37,7 @@ const emailData = {
     Content: {
         Body: [
             {
-                ContentType: "HTML",
+                ContentType: "Html",
                 Charset: "utf-8",
                 Content: "<strong>Mail content.<strong>"
             },
@@ -48,13 +48,7 @@ const emailData = {
             }
         ],
         From: "myemail@domain.com",
-        Subject: "Example transactional email with attachment",
-        Attachments: [
-            {
-                BinaryContent: binData.toString('base64'),
-                Name: "Invoice.pdf"
-            }
-        ]
+        Subject: "Example transactional email with attachment"
     }
 };
 
@@ -63,10 +57,10 @@ const idempotencyKey = randomUUID();
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log(`Email sent. TransactionID: ${data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+        console.log(`Email sent. TransactionID: ${data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
     }
 };
-emailsApi.emailsTransactionalPost(emailData, { idempotencyKey }, callback);
+emailsApi.emailsTransactionalWithAttachmentsPost(emailData, attachments, { idempotencyKey }, callback);

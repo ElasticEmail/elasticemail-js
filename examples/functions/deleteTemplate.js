@@ -20,10 +20,10 @@ const templatesApi = new ElasticEmail.TemplatesApi();
 const templateName = 'My new template';
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Template deleted.');
     }
 };
-templatesApi.templatesByNameDelete(templateName, callback);
+templatesApi.templatesByTemplatenameDelete(templateName, {}, callback);

@@ -1,24 +1,25 @@
 # ElasticEmail.TemplatesApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**templatesByNameDelete**](TemplatesApi.md#templatesByNameDelete) | **DELETE** /templates/{name} | Delete Template
-[**templatesByNameGet**](TemplatesApi.md#templatesByNameGet) | **GET** /templates/{name} | Load Template
-[**templatesByNamePut**](TemplatesApi.md#templatesByNamePut) | **PUT** /templates/{name} | Update Template
-[**templatesGet**](TemplatesApi.md#templatesGet) | **GET** /templates | Load Templates
+[**templatesByTemplatenameDelete**](TemplatesApi.md#templatesByTemplatenameDelete) | **DELETE** /templates/{templateName} | Delete Template
+[**templatesByTemplatenameGet**](TemplatesApi.md#templatesByTemplatenameGet) | **GET** /templates/{templateName} | Get Template
+[**templatesByTemplatenamePut**](TemplatesApi.md#templatesByTemplatenamePut) | **PUT** /templates/{templateName} | Update Template
+[**templatesCategoriesListGet**](TemplatesApi.md#templatesCategoriesListGet) | **GET** /templates/categories/list | List Templates by Category
+[**templatesGet**](TemplatesApi.md#templatesGet) | **GET** /templates | List Templates
 [**templatesPost**](TemplatesApi.md#templatesPost) | **POST** /templates | Add Template
 
 
 
-## templatesByNameDelete
+## templatesByTemplatenameDelete
 
-> templatesByNameDelete(name)
+> Api5Envelope templatesByTemplatenameDelete(templateName, opts)
 
 Delete Template
 
-Delete template with the specified name. Required Access Level: ModifyTemplates
+Permanently deletes one template that is not used by a campaign that is sending or scheduled, or by an automation that has not been deleted. Required Access Level: ModifyTemplates
 
 ### Example
 
@@ -32,59 +33,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.TemplatesApi();
-let name = "Template01"; // String | Name of template.
-apiInstance.templatesByNameDelete(name, (error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully.');
-  }
-});
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of template. | 
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-
-## templatesByNameGet
-
-> Template templatesByNameGet(name)
-
-Load Template
-
-Load detailed information of the specified template. Required Access Level: ViewTemplates
-
-### Example
-
-```javascript
-import ElasticEmail from '@elasticemail/elasticemail-client';
-let defaultClient = ElasticEmail.ApiClient.instance;
-// Configure API key authorization: apikey
-let apikey = defaultClient.authentications['apikey'];
-apikey.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//apikey.apiKeyPrefix = 'Token';
-
-let apiInstance = new ElasticEmail.TemplatesApi();
-let name = "Template01"; // String | Name of template.
-apiInstance.templatesByNameGet(name, (error, data, response) => {
+let templateName = "templateName_example"; // String | Exact template name.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.templatesByTemplatenameDelete(templateName, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -98,11 +51,12 @@ apiInstance.templatesByNameGet(name, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of template. | 
+ **templateName** | **String**| Exact template name. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**Template**](Template.md)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -111,16 +65,71 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
-## templatesByNamePut
+## templatesByTemplatenameGet
 
-> Template templatesByNamePut(name, templatePayload)
+> TemplateDetailsApi5Envelope templatesByTemplatenameGet(templateName, opts)
+
+Get Template
+
+Returns the complete definition of one template on this account. Required Access Level: ViewTemplates
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.TemplatesApi();
+let templateName = "templateName_example"; // String | Exact template name.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.templatesByTemplatenameGet(templateName, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **templateName** | **String**| Exact template name. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## templatesByTemplatenamePut
+
+> TemplateDetailsApi5Envelope templatesByTemplatenamePut(templateName, templateToSave, opts)
 
 Update Template
 
-Update existing template, overwriting existing data. Required Access Level: ModifyTemplates
+Replaces an existing template. This is a full, destructive replacement: fields left out of the request are cleared. The body Name may change the template name. Required Access Level: ModifyTemplates
 
 ### Example
 
@@ -134,9 +143,12 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.TemplatesApi();
-let name = "Template01"; // String | Name of template.
-let templatePayload = new ElasticEmail.TemplatePayload(); // TemplatePayload | 
-apiInstance.templatesByNamePut(name, templatePayload, (error, data, response) => {
+let templateName = "templateName_example"; // String | Exact current template name.
+let templateToSave = new ElasticEmail.TemplateToSave(); // TemplateToSave | Complete replacement definition.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.templatesByTemplatenamePut(templateName, templateToSave, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -150,12 +162,13 @@ apiInstance.templatesByNamePut(name, templatePayload, (error, data, response) =>
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of template. | 
- **templatePayload** | [**TemplatePayload**](TemplatePayload.md)|  | 
+ **templateName** | **String**| Exact current template name. | 
+ **templateToSave** | [**TemplateToSave**](TemplateToSave.md)| Complete replacement definition. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -164,16 +177,77 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
+
+
+## templatesCategoriesListGet
+
+> TemplateCategoryItemListApi5Envelope templatesCategoriesListGet(category, opts)
+
+List Templates by Category
+
+Lists account templates, gallery templates and campaign drafts by category. Results are ordered by creation date descending, then account and template identifiers for ties. The combined offset and limit must not exceed 100,000. Gallery and campaign draft entries are summaries and may not be readable through the account template operation. Required Access Level: ViewTemplates
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.TemplatesApi();
+let category = [new ElasticEmail.TemplateListCategory()]; // [TemplateListCategory] | One or more categories to include.
+let opts = {
+  'templateTypes': [new ElasticEmail.TemplateType()], // [TemplateType] | Editor types to include. Omit for all supported email template types.
+  'limit': 50, // Number | How many templates to return.
+  'offset': 0, // Number | How many templates to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.templatesCategoriesListGet(category, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **category** | [**[TemplateListCategory]**](TemplateListCategory.md)| One or more categories to include. | 
+ **templateTypes** | [**[TemplateType]**](TemplateType.md)| Editor types to include. Omit for all supported email template types. | [optional] 
+ **limit** | **Number**| How many templates to return. | [optional] [default to 50]
+ **offset** | **Number**| How many templates to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**TemplateCategoryItemListApi5Envelope**](TemplateCategoryItemListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
 
 
 ## templatesGet
 
-> [Template] templatesGet(scopeType, opts)
+> TemplateDetailsListApi5Envelope templatesGet(opts)
 
-Load Templates
+List Templates
 
-Returns a list of templates for the specified type. Required Access Level: ViewTemplates
+Returns templates in the requested scopes and optional editor types. Without scopes, returns both Personal and Global templates. The response contains summary data; read one template to receive its body. Required Access Level: ViewTemplates
 
 ### Example
 
@@ -187,13 +261,14 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.TemplatesApi();
-let scopeType = [new ElasticEmail.TemplateScope()]; // [TemplateScope] | Return templates with specified scope only
 let opts = {
-  'templateTypes': [new ElasticEmail.TemplateType()], // [TemplateType] | Return templates with specified type only
-  'limit': 100, // Number | Maximum number of returned items.
-  'offset': 20 // Number | How many items should be returned ahead.
+  'scopeType': [new ElasticEmail.TemplateScope()], // [TemplateScope] | Scopes to include. Omit to include both Personal and Global.
+  'templateTypes': [new ElasticEmail.TemplateType()], // [TemplateType] | Editor types to include. Omit to include RawHTML, DragDropEditor and TemplateEditor.
+  'limit': 50, // Number | How many templates to return.
+  'offset': 0, // Number | How many templates to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.templatesGet(scopeType, opts, (error, data, response) => {
+apiInstance.templatesGet(opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -207,14 +282,15 @@ apiInstance.templatesGet(scopeType, opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **scopeType** | [**[TemplateScope]**](TemplateScope.md)| Return templates with specified scope only | 
- **templateTypes** | [**[TemplateType]**](TemplateType.md)| Return templates with specified type only | [optional] 
- **limit** | **Number**| Maximum number of returned items. | [optional] 
- **offset** | **Number**| How many items should be returned ahead. | [optional] 
+ **scopeType** | [**[TemplateScope]**](TemplateScope.md)| Scopes to include. Omit to include both Personal and Global. | [optional] 
+ **templateTypes** | [**[TemplateType]**](TemplateType.md)| Editor types to include. Omit to include RawHTML, DragDropEditor and TemplateEditor. | [optional] 
+ **limit** | **Number**| How many templates to return. | [optional] [default to 50]
+ **offset** | **Number**| How many templates to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**[Template]**](Template.md)
+[**TemplateDetailsListApi5Envelope**](TemplateDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -223,16 +299,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## templatesPost
 
-> Template templatesPost(templatePayload)
+> TemplateDetailsApi5Envelope templatesPost(templateToSave, opts)
 
 Add Template
 
-Add a new Template. Required Access Level: ModifyTemplates
+Creates a new email template and returns its complete definition. Required Access Level: ModifyTemplates
 
 ### Example
 
@@ -246,8 +322,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.TemplatesApi();
-let templatePayload = new ElasticEmail.TemplatePayload(); // TemplatePayload | 
-apiInstance.templatesPost(templatePayload, (error, data, response) => {
+let templateToSave = new ElasticEmail.TemplateToSave(); // TemplateToSave | Template definition to create.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.templatesPost(templateToSave, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -261,11 +340,12 @@ apiInstance.templatesPost(templatePayload, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **templatePayload** | [**TemplatePayload**](TemplatePayload.md)|  | 
+ **templateToSave** | [**TemplateToSave**](TemplateToSave.md)| Template definition to create. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -274,5 +354,5 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 

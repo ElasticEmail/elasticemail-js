@@ -51,7 +51,7 @@ Create an object with details about new template:
 - Body – specify acctual body content eg. in HTML, PlainText or both
 - TemplateScope – specify scope, "Personal" template won't be shared, "Global" template can be shared with your sub accounts.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/add-template
 
 ```javascript
 const template = {
@@ -68,16 +68,16 @@ const template = {
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and name and template type of newly created template.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and name and template type of newly created template.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Template name', data.Name);
-        console.log('Template type', data.TemplateType);
+        console.log('Template name', data.data.Name);
+        console.log('Template type', data.data.TemplateType);
     }
 };
 ```
@@ -85,7 +85,7 @@ const callback = (error, data, response) => {
 And finally, call `templatesPost` method from the API to create a template: 
 
 ```javascript
-templatesApi.templatesPost(template, callback);
+templatesApi.templatesPost(template, {}, callback);
 ```
 
 
@@ -116,14 +116,14 @@ const template = {
 };
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Template name', data.Name);
-        console.log('Template type', data.TemplateType);
+        console.log('Template name', data.data.Name);
+        console.log('Template type', data.data.TemplateType);
     }
 };
-templatesApi.templatesPost(template, callback);
+templatesApi.templatesPost(template, {}, callback);
 ```
 
 ## Run the code

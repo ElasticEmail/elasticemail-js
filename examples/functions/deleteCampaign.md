@@ -48,7 +48,7 @@ const campaignsApi = new ElasticEmail.CampaignsApi()
 
 The only thing you need to specify is a campaign name
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsByNameDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/delete-campaign
 
 
 ```javascript
@@ -57,12 +57,12 @@ const campaignName = "example";
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success messages.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success messages.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Campaign deleted.');
@@ -70,10 +70,10 @@ const callback = (error, data, response) => {
 };
 ```
 
-And finally, call `campaignsByNameDelete` method from the API to delete a campaign: 
+And finally, call `campaignsByCampaignnameDelete` method from the API to delete a campaign: 
 
 ```javascript
-campaignsApi.campaignsByNameDelete(campaignName, callback);
+campaignsApi.campaignsByCampaignnameDelete(campaignName, {}, callback);
 ```
 
 
@@ -96,13 +96,13 @@ const campaignName = "hello campaign";
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Campaign deleted.');
     }
 };
-campaignsApi.campaignsByNameDelete(campaignName, callback);
+campaignsApi.campaignsByCampaignnameDelete(campaignName, {}, callback);
 ```
 
 ## Run the code

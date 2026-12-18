@@ -20,10 +20,10 @@ const listName = 'Best contacts';
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('List deleted');
     }
 };
-listsApi.listsByNameDelete(listName, callback);
+listsApi.listsByListnameDelete(listName, {}, callback);

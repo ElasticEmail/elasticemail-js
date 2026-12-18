@@ -30,11 +30,11 @@ const template = {
 };
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Template name', data.Name);
-        console.log('Template type', data.TemplateType);
+        console.log('Template name', data.data.Name);
+        console.log('Template type', data.data.TemplateType);
     }
 };
-templatesApi.templatesPost(template, callback);
+templatesApi.templatesPost(template, {}, callback);

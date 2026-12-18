@@ -15,26 +15,25 @@ apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
  * Add contacts
  * Example api call that adds new contacts.
  * Pass array with contact details to add up to 1000 contacts.
- * Specify a list name in options or add to all contacts.
+ * Give list names in ListNames, or leave it out to add the contacts to no list.
  */
 
 const contactsApi = new ElasticEmail.ContactsApi();
-const contacts = [{
-    Email: "johnsmith@domain.com",
-    FirstName: "John",
-    LastName: "Smith"
-}];
-
-const options = {
-    listnames: ["New list"]
+const contacts = {
+    Contacts: [{
+        Email: "johnsmith@domain.com",
+        FirstName: "John",
+        LastName: "Smith"
+    }],
+    ListNames: ["New list"]
 };
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts added.');
     }
 };
-contactsApi.contactsPost(contacts, options, callback);
+contactsApi.contactsPost(contacts, {}, callback);

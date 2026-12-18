@@ -54,7 +54,7 @@ Create an example campaign object:
 - Conent: define your message details
 - Status: define status in which campaign should be created
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/add-campaign
 
 Send will be triggered immediately or postponed, depending on given options. 
 Because we define `Status` as `Draft`, so in this case it will be postponed and campaign will be added to drafts.
@@ -79,16 +79,16 @@ const campaign = {
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and chosen details about newly created campaign.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and chosen details about newly created campaign.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Campaign name', data.Name);
-        console.log('Campaign status', data.Status);
+        console.log('Campaign name', data.data.Name);
+        console.log('Campaign status', data.data.Status);
     }
 };
 ```
@@ -96,7 +96,7 @@ const callback = (error, data, response) => {
 And finally, call `campaignsPost` method from the API to create a campaign: 
 
 ```javascript
-campaignsApi.campaignsPost(campaign, callback);
+campaignsApi.campaignsPost(campaign, {}, callback);
 ```
 
 
@@ -135,14 +135,14 @@ const campaign = {
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Campaign name', data.Name);
-        console.log('Campaign status', data.Status);
+        console.log('Campaign name', data.data.Name);
+        console.log('Campaign status', data.data.Status);
     }
 };
-campaignsApi.campaignsPost(campaign, callback);
+campaignsApi.campaignsPost(campaign, {}, callback);
 ```
 
 ## Run the code

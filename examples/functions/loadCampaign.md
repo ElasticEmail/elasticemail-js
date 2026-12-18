@@ -48,7 +48,7 @@ const campaignsApi = new ElasticEmail.CampaignsApi()
 
 The only thing you need to specify is a campaign name
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/load-campaign
 
 
 ```javascript
@@ -57,24 +57,24 @@ const campaignName = "example";
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and name and status of given campaign.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and name and status of given campaign.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Campaign name', data.Name);
-        console.log('Campaign status', data.Status);
+        console.log('Campaign name', data.data.Name);
+        console.log('Campaign status', data.data.Status);
     }
 };
 ```
 
-And finally, call `campaignsByNameGet` method from the API to get a campaign: 
+And finally, call `campaignsByCampaignnameGet` method from the API to get a campaign: 
 
 ```javascript
-campaignsApi.campaignsByNameGet(campaignName, callback);
+campaignsApi.campaignsByCampaignnameGet(campaignName, {}, callback);
 ```
 
 
@@ -97,14 +97,14 @@ const campaignName = "example";
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Campaign name', data.Name);
-        console.log('Campaign status', data.Status);
+        console.log('Campaign name', data.data.Name);
+        console.log('Campaign status', data.data.Status);
     }
 };
-campaignsApi.campaignsByNameGet(campaignName, callback);
+campaignsApi.campaignsByCampaignnameGet(campaignName, {}, callback);
 ```
 
 ## Run the code

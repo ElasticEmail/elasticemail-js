@@ -47,7 +47,7 @@ const templatesApi = new ElasticEmail.TemplatesApi();
 
 To load a template you need to specfiy it's name:
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/templatesByNameGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/templates/get-template
 
 ```javascript
 const templateName = "hello_template";
@@ -55,24 +55,24 @@ const templateName = "hello_template";
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and name and template type of a template.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and name and template type of a template.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Template name', data.Name);
-        console.log('Template type', data.TemplateType);
+        console.log('Template name', data.data.Name);
+        console.log('Template type', data.data.TemplateType);
     }
 };
 ```
 
-And finally, call `templatesByNameGet` method from the API to load a template: 
+And finally, call `templatesByTemplatenameGet` method from the API to load a template: 
 
 ```javascript
-templatesApi.templatesByNameGet(templateName, callback);
+templatesApi.templatesByTemplatenameGet(templateName, {}, callback);
 ```
 
 
@@ -94,14 +94,14 @@ const templatesApi = new ElasticEmail.TemplatesApi();
 const templateName = "hello_template";
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Template name', data.Name);
-        console.log('Template type', data.TemplateType);
+        console.log('Template name', data.data.Name);
+        console.log('Template type', data.data.TemplateType);
     }
 };
-templatesApi.templatesByNameGet(templateName, callback);
+templatesApi.templatesByTemplatenameGet(templateName, {}, callback);
 ```
 
 ## Run the code

@@ -25,15 +25,15 @@ const options = {
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('Statistics from 2026-11-01 to 2026-11-30');
-        console.log(`Recipients: ${data.Recipients}`);
-        console.log(`Delivered: ${data.Delivered}`);
-        console.log(`Opened: ${data.Opened}`);
-        console.log(`Clicked: ${data.Clicked}`);
-        console.log(`Bounced: ${data.Bounced}`);
-        console.log(`Unsubscribed: ${data.Unsubscribed}`);
+        console.log(`Recipients: ${data.data.Recipients}`);
+        console.log(`Delivered: ${data.data.Delivered}`);
+        console.log(`Opened: ${data.data.Opened}`);
+        console.log(`Clicked: ${data.data.Clicked}`);
+        console.log(`Bounced: ${data.data.Bounced}`);
+        console.log(`Unsubscribed: ${data.data.Unsubscribed}`);
     }
 };
 statisticsApi.statisticsGet(fromDate, options, callback); 

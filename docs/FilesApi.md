@@ -1,6 +1,6 @@
 # ElasticEmail.FilesApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -14,11 +14,11 @@ Method | HTTP request | Description
 
 ## filesByNameDelete
 
-> filesByNameDelete(name)
+> Api5Envelope filesByNameDelete(name, opts)
 
 Delete File
 
-Permanently deletes the file from your Account. Required Access Level: ModifyFiles
+Permanently deletes all of the account&#39;s files with the given name, including any historical duplicates. Required Access Level: ModifyFiles
 
 ### Example
 
@@ -32,59 +32,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.FilesApi();
-let name = "filename.txt"; // String | Name of your file including extension.
-apiInstance.filesByNameDelete(name, (error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully.');
-  }
-});
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of your file including extension. | 
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-
-## filesByNameGet
-
-> File filesByNameGet(name)
-
-Download File
-
-Gets content of the specified File. Required Access Level: ViewFiles
-
-### Example
-
-```javascript
-import ElasticEmail from '@elasticemail/elasticemail-client';
-let defaultClient = ElasticEmail.ApiClient.instance;
-// Configure API key authorization: apikey
-let apikey = defaultClient.authentications['apikey'];
-apikey.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//apikey.apiKeyPrefix = 'Token';
-
-let apiInstance = new ElasticEmail.FilesApi();
-let name = "filename.txt"; // String | Name of your file including extension.
-apiInstance.filesByNameGet(name, (error, data, response) => {
+let name = "name_example"; // String | Name of the files to delete. Every file with this name on the account is removed.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.filesByNameDelete(name, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -98,7 +50,63 @@ apiInstance.filesByNameGet(name, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of your file including extension. | 
+ **name** | **String**| Name of the files to delete. Every file with this name on the account is removed. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**Api5Envelope**](Api5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## filesByNameGet
+
+> File filesByNameGet(name, opts)
+
+Download File
+
+Downloads the file bytes. Errors are returned as problem responses instead of file content. Required Access Level: ViewFiles
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.FilesApi();
+let name = "name_example"; // String | Name of the file to download.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.filesByNameGet(name, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **String**| Name of the file to download. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
@@ -111,16 +119,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/*
+- **Accept**: application/*, application/problem+json
 
 
 ## filesByNameInfoGet
 
-> FileInfo filesByNameInfoGet(name)
+> StoredFileApi5Envelope filesByNameInfoGet(name, opts)
 
 Load File Details
 
-Returns the specified File&#39;s details. Required Access Level: ViewFiles
+Returns metadata for a file owned by the account. Required Access Level: ViewFiles
 
 ### Example
 
@@ -134,8 +142,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.FilesApi();
-let name = "filename.txt"; // String | Name of your file including extension.
-apiInstance.filesByNameInfoGet(name, (error, data, response) => {
+let name = "name_example"; // String | Name of the file.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.filesByNameInfoGet(name, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -149,11 +160,12 @@ apiInstance.filesByNameInfoGet(name, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of your file including extension. | 
+ **name** | **String**| Name of the file. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**FileInfo**](FileInfo.md)
+[**StoredFileApi5Envelope**](StoredFileApi5Envelope.md)
 
 ### Authorization
 
@@ -162,16 +174,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## filesGet
 
-> [FileInfo] filesGet(opts)
+> StoredFileListApi5Envelope filesGet(opts)
 
 List Files
 
-Returns a list of all your available files. Required Access Level: ViewFiles
+Returns a page of files owned by the account, ordered by creation ID ascending. Required Access Level: ViewFiles
 
 ### Example
 
@@ -186,8 +198,9 @@ apikey.apiKey = 'YOUR API KEY';
 
 let apiInstance = new ElasticEmail.FilesApi();
 let opts = {
-  'limit': 100, // Number | Maximum number of returned items.
-  'offset': 20 // Number | How many items should be returned ahead.
+  'limit': 50, // Number | Maximum number of files to return.
+  'offset': 0, // Number | Number of files to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
 apiInstance.filesGet(opts, (error, data, response) => {
   if (error) {
@@ -203,12 +216,13 @@ apiInstance.filesGet(opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **Number**| Maximum number of returned items. | [optional] 
- **offset** | **Number**| How many items should be returned ahead. | [optional] 
+ **limit** | **Number**| Maximum number of files to return. | [optional] [default to 50]
+ **offset** | **Number**| Number of files to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**[FileInfo]**](FileInfo.md)
+[**StoredFileListApi5Envelope**](StoredFileListApi5Envelope.md)
 
 ### Authorization
 
@@ -217,16 +231,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## filesPost
 
-> FileInfo filesPost(filePayload, opts)
+> StoredFileApi5Envelope filesPost(body, opts)
 
 Upload File
 
-Uploads selected file to the server. Required Access Level: ModifyFiles
+Uploads one file sent as the raw request body, with its name in Content-Disposition. Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: ModifyFiles
 
 ### Example
 
@@ -240,11 +254,13 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.FilesApi();
-let filePayload = new ElasticEmail.FilePayload(); // FilePayload | 
+let body = "/path/to/file"; // File | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File sent as the whole body, with its name in Content-Disposition.
 let opts = {
-  'expiresAfterDays': 56 // Number | After how many days should the file be deleted.
+  'contentDisposition': "contentDisposition_example", // String | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name).
+  'expiresAfterDays': 35, // Number | Days to retain the file; defaults to 35. A value of zero or less means no expiry.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.filesPost(filePayload, opts, (error, data, response) => {
+apiInstance.filesPost(body, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -258,12 +274,14 @@ apiInstance.filesPost(filePayload, opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **filePayload** | [**FilePayload**](FilePayload.md)|  | 
- **expiresAfterDays** | **Number**| After how many days should the file be deleted. | [optional] 
+ **body** | **File**| Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File sent as the whole body, with its name in Content-Disposition. | 
+ **contentDisposition** | **String**| The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional] 
+ **expiresAfterDays** | **Number**| Days to retain the file; defaults to 35. A value of zero or less means no expiry. | [optional] [default to 35]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**FileInfo**](FileInfo.md)
+[**StoredFileApi5Envelope**](StoredFileApi5Envelope.md)
 
 ### Authorization
 
@@ -271,6 +289,6 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
-- **Accept**: application/json
+- **Content-Type**: application/octet-stream
+- **Accept**: application/json, application/problem+json
 

@@ -1,26 +1,26 @@
 # ElasticEmail.CampaignsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**campaignsAutomationByNameTriggerPost**](CampaignsApi.md#campaignsAutomationByNameTriggerPost) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact
-[**campaignsByNameDelete**](CampaignsApi.md#campaignsByNameDelete) | **DELETE** /campaigns/{name} | Delete Campaign
-[**campaignsByNameGet**](CampaignsApi.md#campaignsByNameGet) | **GET** /campaigns/{name} | Load Campaign
-[**campaignsByNamePausePut**](CampaignsApi.md#campaignsByNamePausePut) | **PUT** /campaigns/{name}/pause | Pause Campaign
-[**campaignsByNamePut**](CampaignsApi.md#campaignsByNamePut) | **PUT** /campaigns/{name} | Update Campaign
-[**campaignsGet**](CampaignsApi.md#campaignsGet) | **GET** /campaigns | Load Campaigns
+[**campaignsAutomationByAutomationnameTriggerPost**](CampaignsApi.md#campaignsAutomationByAutomationnameTriggerPost) | **POST** /campaigns/automation/{automationName}/trigger | Trigger Automation for Contact
+[**campaignsByCampaignnameDelete**](CampaignsApi.md#campaignsByCampaignnameDelete) | **DELETE** /campaigns/{campaignName} | Delete Campaign
+[**campaignsByCampaignnameGet**](CampaignsApi.md#campaignsByCampaignnameGet) | **GET** /campaigns/{campaignName} | Load Campaign
+[**campaignsByCampaignnamePausePut**](CampaignsApi.md#campaignsByCampaignnamePausePut) | **PUT** /campaigns/{campaignName}/pause | Pause Campaign
+[**campaignsByCampaignnamePut**](CampaignsApi.md#campaignsByCampaignnamePut) | **PUT** /campaigns/{campaignName} | Update Campaign
+[**campaignsGet**](CampaignsApi.md#campaignsGet) | **GET** /campaigns | List Campaigns
 [**campaignsPost**](CampaignsApi.md#campaignsPost) | **POST** /campaigns | Add Campaign
 
 
 
-## campaignsAutomationByNameTriggerPost
+## campaignsAutomationByAutomationnameTriggerPost
 
-> campaignsAutomationByNameTriggerPost(name, contactEmail)
+> Api5Envelope campaignsAutomationByAutomationnameTriggerPost(automationName, contactEmail, opts)
 
 Trigger Automation for Contact
 
-Manually trigger an Automation for a contact. Required Access Level: ModifyAutomations
+Manually starts an automation for one contact. Required Access Level: ModifyAutomations
 
 ### Example
 
@@ -34,13 +34,16 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.CampaignsApi();
-let name = "name_example"; // String | 
-let contactEmail = "contactEmail_example"; // String | 
-apiInstance.campaignsAutomationByNameTriggerPost(name, contactEmail, (error, data, response) => {
+let automationName = "automationName_example"; // String | Name of the automation to start.
+let contactEmail = "contactEmail_example"; // String | Email address of the contact to enter into the automation.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.campaignsAutomationByAutomationnameTriggerPost(automationName, contactEmail, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
-    console.log('API called successfully.');
+    console.log('API called successfully. Returned data: ' + data);
   }
 });
 ```
@@ -50,12 +53,13 @@ apiInstance.campaignsAutomationByNameTriggerPost(name, contactEmail, (error, dat
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**|  | 
- **contactEmail** | **String**|  | 
+ **automationName** | **String**| Name of the automation to start. | 
+ **contactEmail** | **String**| Email address of the contact to enter into the automation. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-null (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -64,16 +68,16 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 
-## campaignsByNameDelete
+## campaignsByCampaignnameDelete
 
-> campaignsByNameDelete(name)
+> Api5Envelope campaignsByCampaignnameDelete(campaignName, opts)
 
 Delete Campaign
 
-Delete the specific campaign.  This does not cancel in progress email, see Cancel In Progress. Required Access Level: ModifyCampaigns
+Deletes a campaign. It does not cancel email already in progress. Required Access Level: ModifyCampaigns
 
 ### Example
 
@@ -87,12 +91,15 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.CampaignsApi();
-let name = "name_example"; // String | Name of Campaign to delete
-apiInstance.campaignsByNameDelete(name, (error, data, response) => {
+let campaignName = "campaignName_example"; // String | Name of the campaign to delete.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.campaignsByCampaignnameDelete(campaignName, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
-    console.log('API called successfully.');
+    console.log('API called successfully. Returned data: ' + data);
   }
 });
 ```
@@ -102,11 +109,12 @@ apiInstance.campaignsByNameDelete(name, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of Campaign to delete | 
+ **campaignName** | **String**| Name of the campaign to delete. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-null (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -115,16 +123,16 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 
-## campaignsByNameGet
+## campaignsByCampaignnameGet
 
-> Campaign campaignsByNameGet(name)
+> CampaignDetailsApi5Envelope campaignsByCampaignnameGet(campaignName, opts)
 
 Load Campaign
 
-Returns the specified campaign details. Required Access Level: ViewCampaigns
+Returns a campaign definition by name. Required Access Level: ViewCampaigns
 
 ### Example
 
@@ -138,8 +146,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.CampaignsApi();
-let name = "name_example"; // String | Name of Campaign to get
-apiInstance.campaignsByNameGet(name, (error, data, response) => {
+let campaignName = "campaignName_example"; // String | Name of the campaign to return.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.campaignsByCampaignnameGet(campaignName, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -153,11 +164,12 @@ apiInstance.campaignsByNameGet(name, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of Campaign to get | 
+ **campaignName** | **String**| Name of the campaign to return. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -166,16 +178,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
-## campaignsByNamePausePut
+## campaignsByCampaignnamePausePut
 
-> campaignsByNamePausePut(name)
+> CampaignDetailsApi5Envelope campaignsByCampaignnamePausePut(campaignName, opts)
 
 Pause Campaign
 
-Pauses the specific campaign, cancelling emails that are waiting to be sent. Required Access Level: ModifyCampaigns
+Stops an Active, Processing or Sending campaign. When cancellation changes the campaign, it and its pending content become Cancelled. A future scheduled or recurring campaign remains Active and the response instructs the caller to update it to Paused instead. Required Access Level: ModifyCampaigns
 
 ### Example
 
@@ -189,60 +201,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.CampaignsApi();
-let name = "name_example"; // String | Name of Campaign to pause
-apiInstance.campaignsByNamePausePut(name, (error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully.');
-  }
-});
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of Campaign to pause | 
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-
-## campaignsByNamePut
-
-> Campaign campaignsByNamePut(name, campaign)
-
-Update Campaign
-
-Updates a previously added campaign.  Only Active and Paused campaigns can be updated. Required Access Level: ModifyCampaigns
-
-### Example
-
-```javascript
-import ElasticEmail from '@elasticemail/elasticemail-client';
-let defaultClient = ElasticEmail.ApiClient.instance;
-// Configure API key authorization: apikey
-let apikey = defaultClient.authentications['apikey'];
-apikey.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//apikey.apiKeyPrefix = 'Token';
-
-let apiInstance = new ElasticEmail.CampaignsApi();
-let name = "name_example"; // String | Name of Campaign to update
-let campaign = new ElasticEmail.Campaign(); // Campaign | JSON representation of a campaign
-apiInstance.campaignsByNamePut(name, campaign, (error, data, response) => {
+let campaignName = "campaignName_example"; // String | Name of the campaign to pause.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.campaignsByCampaignnamePausePut(campaignName, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -256,12 +219,69 @@ apiInstance.campaignsByNamePut(name, campaign, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **String**| Name of Campaign to update | 
- **campaign** | [**Campaign**](Campaign.md)| JSON representation of a campaign | 
+ **campaignName** | **String**| Name of the campaign to pause. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## campaignsByCampaignnamePut
+
+> CampaignDetailsApi5Envelope campaignsByCampaignnamePut(campaignName, campaignToSave, opts)
+
+Update Campaign
+
+Replaces a Draft, Active or Paused campaign&#39;s definition. The name in the path identifies it and cannot be changed. Required Access Level: ModifyCampaigns
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.CampaignsApi();
+let campaignName = "campaignName_example"; // String | Name of the campaign to replace.
+let campaignToSave = new ElasticEmail.CampaignToSave(); // CampaignToSave | Complete replacement definition.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.campaignsByCampaignnamePut(campaignName, campaignToSave, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **campaignName** | **String**| Name of the campaign to replace. | 
+ **campaignToSave** | [**CampaignToSave**](CampaignToSave.md)| Complete replacement definition. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -270,16 +290,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## campaignsGet
 
-> [Campaign] campaignsGet(opts)
+> CampaignDetailsListApi5Envelope campaignsGet(opts)
 
-Load Campaigns
+List Campaigns
 
-Returns a list all of your campaigns. Limited to 1000 results. Required Access Level: ViewCampaigns
+Returns campaigns matching an optional name fragment. Follow page.next until has_more is false; unlike v4, this endpoint never silently cuts a list at one thousand records. Required Access Level: ViewCampaigns
 
 ### Example
 
@@ -294,9 +314,10 @@ apikey.apiKey = 'YOUR API KEY';
 
 let apiInstance = new ElasticEmail.CampaignsApi();
 let opts = {
-  'search': "search_example", // String | Text fragment used for searching in Campaign name (using the 'contains' rule)
-  'offset': 20, // Number | How many items should be returned ahead.
-  'limit': 100 // Number | Maximum number of returned items.
+  'search': "search_example", // String | Optional text fragment matched against campaign names.
+  'limit': 50, // Number | How many campaigns to return.
+  'offset': 0, // Number | How many campaigns to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
 apiInstance.campaignsGet(opts, (error, data, response) => {
   if (error) {
@@ -312,13 +333,14 @@ apiInstance.campaignsGet(opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **search** | **String**| Text fragment used for searching in Campaign name (using the &#39;contains&#39; rule) | [optional] 
- **offset** | **Number**| How many items should be returned ahead. | [optional] 
- **limit** | **Number**| Maximum number of returned items. | [optional] 
+ **search** | **String**| Optional text fragment matched against campaign names. | [optional] 
+ **limit** | **Number**| How many campaigns to return. | [optional] [default to 50]
+ **offset** | **Number**| How many campaigns to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**[Campaign]**](Campaign.md)
+[**CampaignDetailsListApi5Envelope**](CampaignDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -327,16 +349,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## campaignsPost
 
-> Campaign campaignsPost(campaign)
+> CampaignDetailsApi5Envelope campaignsPost(campaignToSave, opts)
 
 Add Campaign
 
-Add a campaign for processing. Required Access Level: ModifyCampaigns
+Creates a campaign. An Active campaign can begin delivery immediately; create it as Draft or Paused when it needs review first. Required Access Level: ModifyCampaigns
 
 ### Example
 
@@ -350,8 +372,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.CampaignsApi();
-let campaign = new ElasticEmail.Campaign(); // Campaign | JSON representation of a campaign
-apiInstance.campaignsPost(campaign, (error, data, response) => {
+let campaignToSave = new ElasticEmail.CampaignToSave(); // CampaignToSave | Complete campaign definition.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.campaignsPost(campaignToSave, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -365,11 +390,12 @@ apiInstance.campaignsPost(campaign, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **campaign** | [**Campaign**](Campaign.md)| JSON representation of a campaign | 
+ **campaignToSave** | [**CampaignToSave**](CampaignToSave.md)| Complete campaign definition. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -378,5 +404,5 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 

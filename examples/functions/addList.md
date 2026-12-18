@@ -45,15 +45,15 @@ Create an instance of ListsApi that will be used to create a new list.
 const listsApi = new ElasticEmail.ListsApi();
 ```
 
-Create an object with details about new list. Only `ListName` is required. 
+Create an object with details about new list. Only `Name` is required. 
 
 You can also define if to allow unsubscription from list and pass an emails array of existing contacts on your account to add them to list during list creation. 
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/listsPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/lists/add-list
 
 ```javascript
 const listData = {
-    ListName: "Best contacts",
+    Name: "Best contacts",
     AllowUnsubscribe: true,
     Emails: ["johnsmith@domain.com"]
 };
@@ -61,12 +61,12 @@ const listData = {
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success messages.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success messages.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('List added.');
@@ -77,7 +77,7 @@ const callback = (error, data, response) => {
 And finally, call `listsPost` method from the API to create a list: 
 
 ```javascript
-listsApi.listsPost(listData, callback);
+listsApi.listsPost(listData, {}, callback);
 ```
 
 
@@ -97,20 +97,20 @@ apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
 
 const listsApi = new ElasticEmail.ListsApi();
 const listData = {
-    ListName: "Best contacts",
+    Name: "Best contacts",
     AllowUnsubscribe: true,
     Emails: ["johnsmith@domain.com"]
 };
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('List added.');
     }
 };
-listsApi.listsPost(listData, callback);
+listsApi.listsPost(listData, {}, callback);
 ```
 
 ## Run the code
