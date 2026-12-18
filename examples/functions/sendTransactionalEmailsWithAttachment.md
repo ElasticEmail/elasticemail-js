@@ -52,7 +52,7 @@ Create an instance of EmailsApi that will be used to send a transactional email.
 const emailsApi = new ElasticEmail.EmailsApi();
 ```
 
-Load the file you want to attach. The snippet looks for `invoice.pdf` next to your script and stops if it's not there.
+Open the file you want to attach. The snippet looks for `invoice.pdf` next to your script and stops if it's not there. The file is sent as it is, not base64-encoded, under its own file name.
 
 ```javascript
 const invoicePath = path.join(__dirname, 'invoice.pdf');
@@ -60,7 +60,7 @@ if (!fs.existsSync(invoicePath)) {
     console.log(`Attachment file not found: ${invoicePath}. Skipping send.`);
     process.exit(0);
 }
-const binData = fs.readFileSync(invoicePath);
+const attachments = [fs.createReadStream(invoicePath)];
 ```
 
 Next you need to specify email details:
@@ -69,9 +69,8 @@ Next you need to specify email details:
     - body parts – in HTML, PlainText or in both
     - from email – it needs to be your validated email address
     - email subject
-    - attachments – file content encoded in base64 and the file name the recipient will see
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/emailsTransactionalPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/emails/send-transactional-email-with-attachments
 
 ```javascript
 const emailData = {
@@ -81,7 +80,7 @@ const emailData = {
     Content: {
         Body: [
             {
-                ContentType: "HTML",
+                ContentType: "Html",
                 Charset: "utf-8",
                 Content: "<strong>Mail content.<strong>"
             },
@@ -92,13 +91,7 @@ const emailData = {
             }
         ],
         From: "myemail@domain.com",
-        Subject: "Example transactional email with attachment",
-        Attachments: [
-            {
-                BinaryContent: binData.toString('base64'),
-                Name: "Invoice.pdf"
-            }
-        ]
+        Subject: "Example transactional email with attachment"
     }
 };
 ```
@@ -111,23 +104,23 @@ const idempotencyKey = randomUUID();
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display the `TransactionID` and the idempotency key.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display the `TransactionID` and the idempotency key.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log(`Email sent. TransactionID: ${data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+        console.log(`Email sent. TransactionID: ${data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
     }
 };
 ```
 
-And finally, call `emailsTransactionalPost` method from the API to send an email: 
+And finally, call `emailsTransactionalWithAttachmentsPost` method from the API to send an email: 
 
 ```javascript
-emailsApi.emailsTransactionalPost(emailData, { idempotencyKey }, callback);
+emailsApi.emailsTransactionalWithAttachmentsPost(emailData, attachments, { idempotencyKey }, callback);
 ```
 
 
@@ -155,7 +148,7 @@ if (!fs.existsSync(invoicePath)) {
     console.log(`Attachment file not found: ${invoicePath}. Skipping send.`);
     process.exit(0);
 }
-const binData = fs.readFileSync(invoicePath);
+const attachments = [fs.createReadStream(invoicePath)];
 
 const emailData = {
     Recipients: {
@@ -164,7 +157,7 @@ const emailData = {
     Content: {
         Body: [
             {
-                ContentType: "HTML",
+                ContentType: "Html",
                 Charset: "utf-8",
                 Content: "<strong>Mail content.<strong>"
             },
@@ -175,13 +168,7 @@ const emailData = {
             }
         ],
         From: "myemail@domain.com",
-        Subject: "Example transactional email with attachment",
-        Attachments: [
-            {
-                BinaryContent: binData.toString('base64'),
-                Name: "Invoice.pdf"
-            }
-        ]
+        Subject: "Example transactional email with attachment"
     }
 };
 
@@ -189,13 +176,13 @@ const idempotencyKey = randomUUID();
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log(`Email sent. TransactionID: ${data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+        console.log(`Email sent. TransactionID: ${data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
     }
 };
-emailsApi.emailsTransactionalPost(emailData, { idempotencyKey }, callback);
+emailsApi.emailsTransactionalWithAttachmentsPost(emailData, attachments, { idempotencyKey }, callback);
 ```
 
 ## Run the code

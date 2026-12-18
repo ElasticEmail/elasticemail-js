@@ -55,7 +55,7 @@ First you need to specify email details:
     - from email – it needs to be your validated email address
     - email subject
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/emailsTransactionalPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/emails/send-transactional-email
 
 ```javascript
 const emailData = {
@@ -65,7 +65,7 @@ const emailData = {
     Content: {
         Body: [
             {
-                ContentType: "HTML",
+                ContentType: "Html",
                 Charset: "utf-8",
                 Content: "<strong>Mail content.<strong>"
             },
@@ -89,14 +89,14 @@ const idempotencyKey = randomUUID();
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display the `TransactionID` and the idempotency key.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display the `TransactionID` and the idempotency key.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
-        console.log(`Email sent. TransactionID: ${data.TransactionID}`);
+        console.log(`Email sent. TransactionID: ${data.data.TransactionId}`);
         console.log(`Idempotency-Key: ${idempotencyKey}`);
     }
 };
@@ -132,7 +132,7 @@ const emailData = {
     Content: {
         Body: [
             {
-                ContentType: "HTML",
+                ContentType: "Html",
                 Charset: "utf-8",
                 Content: "<strong>Mail content.<strong>"
             },
@@ -151,9 +151,9 @@ const idempotencyKey = randomUUID();
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
-        console.log(`Email sent. TransactionID: ${data.TransactionID}`);
+        console.log(`Email sent. TransactionID: ${data.data.TransactionId}`);
         console.log(`Idempotency-Key: ${idempotencyKey}`);
     }
 };

@@ -25,21 +25,21 @@ apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
 const fs = require('fs');
 const contactsApi = new ElasticEmail.ContactsApi()
 
-const readStream = fs.createReadStream('./files/contacts.csv');
+const fileData = fs.readFileSync('./files/contacts.csv');
 
 const options = {
     listName: "New list",
     encodingName: 'utf-8',
-    file: readStream,
+    contentDisposition: 'attachment; filename="contacts.csv"',
 };
 
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts added.');
     }
 };
-contactsApi.contactsImportPost(options, callback);
+contactsApi.contactsImportPost(fileData, options, callback);

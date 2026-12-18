@@ -47,37 +47,41 @@ Create an instance of ContactsApi that will be used to export contacts.
 const contactsApi = new ElasticEmail.ContactsApi();
 ```
 
+Select contacts to export by providing an array of emails (at most 1000) in `Emails`.
+
 Create an options object:
 - fileFormat - specify format in which file should be created, options are: "Csv" "Xml" "Json".
-- emails - select contacts to export by providing array of emails
 - fileName - you can specify file name of your choice
 
 Other options:
-- rule - eg. `rule=Status%20=%20Engaged` – Query used for filtering
 - compressionFormat - "None" "Zip"
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsExportPost
+To export contacts matching a query, eg. `Status = Engaged`, use `contactsExportByRulePost` instead, and `contactsExportAllPost` to export all contacts.
+
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/export-contacts
 
 ```javascript
+const contacts = {
+    Emails: ["johnsmith@domain.com"]
+};
 const options = {
     fileFormat: 'Csv',
-    emails: ["johnsmith@domain.com"],
     fileName: 'exported.csv'
 };
 ```
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success messages and link to a file.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success messages and link to a file.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts exported');
-        console.log('Link', data.Link);
+        console.log('Link', data.data.DownloadUrl);
     }
 };
 ```
@@ -85,7 +89,7 @@ const callback = (error, data, response) => {
 And finally, call `contactsExportPost` method from the API to export contacts: 
 
 ```javascript
-contactsApi.contactsExportPost(options, callback);
+contactsApi.contactsExportPost(contacts, options, callback);
 ```
 
 
@@ -104,22 +108,24 @@ const apikey = client.authentications['apikey'];
 apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
 
 const contactsApi = new ElasticEmail.ContactsApi()
+const contacts = {
+    Emails: ["johnsmith@domain.com"]
+};
 const options = {
     fileFormat: 'Csv',
-    emails: ["johnsmith@domain.com"],
     fileName: 'exported.csv'
 };
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts exported');
-        console.log('Link', data.Link);
+        console.log('Link', data.data.DownloadUrl);
     }
 };
-contactsApi.contactsExportPost(options, callback);
+contactsApi.contactsExportPost(contacts, options, callback);
 ```
 
 ## Run the code

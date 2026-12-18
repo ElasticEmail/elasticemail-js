@@ -53,10 +53,10 @@ Create an instance of ContactsApi that will be used to upload contacts.
 const contactsApi = new ElasticEmail.ContactsApi();
 ```
 
-Create a stream to read data from a file.
+Read the file's data. It's sent as the whole request body.
 
 ```javascript
-const readStream = fs.createReadStream('./files/contacts.csv');
+const fileData = fs.readFileSync('./files/contacts.csv');
 ```
 
 The simplest CSV file requires only one column `Email`, eg.:
@@ -66,26 +66,26 @@ Email
 john@johnsmith.com
 ```
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsImportPost
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/import-contacts
 
-Create an options object where we will pass a file data, it's encoding and optionaly a list name to which contacts should be added, otherwise contacts will be added to all contacts.
+Create an options object where we will pass the file's encoding, its name and optionaly a list name to which contacts should be added, otherwise contacts won't be added to any list.
 
 ```javascript
 const options = {
     listName: "New list",
     encodingName: 'utf-8',
-    file: readStream,
+    contentDisposition: 'attachment; filename="contacts.csv"',
 };
 ```
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts added.');
@@ -96,7 +96,7 @@ const callback = (error, data, response) => {
 And finally, call `contactsImportPost` method from the API to upload contacts: 
 
 ```javascript
-contactsApi.contactsImportPost(options, callback);
+contactsApi.contactsImportPost(fileData, options, callback);
 ```
 
 
@@ -117,24 +117,24 @@ apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
 const fs = require('fs');
 const contactsApi = new ElasticEmail.ContactsApi()
 
-const readStream = fs.createReadStream('./files/contacts.csv');
+const fileData = fs.readFileSync('./files/contacts.csv');
 
 const options = {
     listName: "New list",
     encodingName: 'utf-8',
-    file: readStream,
+    contentDisposition: 'attachment; filename="contacts.csv"',
 };
 
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts added.');
     }
 };
-contactsApi.contactsImportPost(options, callback);
+contactsApi.contactsImportPost(fileData, options, callback);
 ```
 
 ## Run the code

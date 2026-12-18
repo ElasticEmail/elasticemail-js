@@ -47,7 +47,7 @@ const campaignsApi = new ElasticEmail.CampaignsApi()
 
 
 Create a whole campaign object that you want to put in place of a current version:
-- Name: defines campaign name by which you can identify it later
+- Name: the campaign's name, the same as in the path (API v5 doesn't rename a campaign)
 - Recipients: define your audience
 - Conent: define your message details
 - Status: define status in which campaign should be created
@@ -55,12 +55,12 @@ Create a whole campaign object that you want to put in place of a current versio
 Send will be triggered immediately or postponed, depending on given options. 
 Because we define `Status` as `Draft`, so in this case it will be postponed and campaign will be added to drafts.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/campaignsByNamePut
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/campaigns/update-campaign
 
 
 ```javascript
 const campaign = {
-    Name: 'hello campaign updated',
+    Name: 'hello campaign',
     Recipients: {
         ListNames: ["my list name"],
         SegmentNames: null,
@@ -77,24 +77,24 @@ const campaign = {
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and details from the updated version.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and details from the updated version.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('Campaign name', data.Name);
-        console.log('Campaign status', data.Status);
+        console.log('Campaign name', data.data.Name);
+        console.log('Campaign status', data.data.Status);
     }
 };
 ```
 
-And finally, call `campaignsByNamePut` method from the API to update a campaign: 
+And finally, call `campaignsByCampaignnamePut` method from the API to update a campaign: 
 
 ```javascript
-campaignsApi.campaignsByNamePut(campaignName, campaign, callback);
+campaignsApi.campaignsByCampaignnamePut(campaignName, campaign, {}, callback);
 ```
 
 
@@ -117,13 +117,13 @@ const campaignName = "hello campaign";
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Campaign deleted.');
     }
 };
-campaignsApi.campaignsByNameDelete(campaignName, callback);
+campaignsApi.campaignsByCampaignnameDelete(campaignName, {}, callback);
 ```
 
 ## Run the code

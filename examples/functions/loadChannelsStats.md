@@ -46,7 +46,7 @@ const statisticsApi = new ElasticEmail.StatisticsApi();
 ```
 
 Channels statistics reponse is paginated you need to specfiy pagination options:
-- limit – maximum returned items, `limit = 0` means to return everything till the end of the list
+- limit – maximum returned items, from 1 to 1000 (50 when left out)
 - offset – how many items should be skipped from begging
 
 Eg. to return first 20 elements specify pagination options as follows
@@ -57,28 +57,28 @@ Eg. to return first 20 elements specify pagination options as follows
 };
 ```
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/statisticsChannelsGet
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/statistics/list-channel-statistics
 
 Let's fetch everthing:
 
 ```javascript
 const pageinationOptions = {
-    limit: 0,
+    limit: 50,
     offset: 0,
 };
 ```
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message and stringified data for each channel.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message and stringified data for each channel.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        data.forEach((channel) => {
+        data.data.forEach((channel) => {
             console.log(JSON.stringify(channel));
         });
     }
@@ -108,15 +108,15 @@ apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
 
 const statisticsApi = new ElasticEmail.StatisticsApi();
 const pageinationOptions = {
-    limit: 0,
+    limit: 50,
     offset: 0,
 };
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        data.forEach((channel) => {
+        data.data.forEach((channel) => {
             console.log(JSON.stringify(channel));
         });
     }

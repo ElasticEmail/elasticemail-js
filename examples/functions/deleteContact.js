@@ -22,10 +22,10 @@ const email = "johnsmith@domain.com";
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contact deleted.');
     }
 };
-contactsApi.contactsByEmailDelete(email, callback);
+contactsApi.contactsByEmailDelete(email, {}, callback);

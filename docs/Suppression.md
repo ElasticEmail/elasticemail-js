@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**email** | **String** | Proper email address. | [optional] 
-**friendlyErrorMessage** | **String** | RFC error message | [optional] 
-**errorCode** | **Number** | SMTP Error code | [optional] 
-**dateUpdated** | **Date** | Last change date | [optional] 
+**email** | **String** | Suppressed email address. | 
+**type** | [**SuppressionType**](SuppressionType.md) |  | 
+**friendlyErrorMessage** | **String** | Explanation recorded when the address was suppressed, when available. | [optional] 
+**errorCode** | **Number** | SMTP error code that caused a bounce, when available. | [optional] 
+**dateUpdated** | **Date** | When the suppression was last changed. | [optional] 
 
 

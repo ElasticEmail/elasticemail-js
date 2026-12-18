@@ -20,11 +20,11 @@ const listName = 'Best contacts';
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log('List loaded', data.ListName);
-        console.log('PublicListID', data.PublicListID);
+        console.log('List loaded', data.data.Name);
+        console.log('PublicListID', data.data.PublicListID);
     }
 };
-listsApi.listsByNameGet(listName, callback);
+listsApi.listsByListnameGet(listName, {}, callback);

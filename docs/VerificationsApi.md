@@ -1,29 +1,30 @@
 # ElasticEmail.VerificationsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**verificationsByEmailDelete**](VerificationsApi.md#verificationsByEmailDelete) | **DELETE** /verifications/{email} | Delete Email Verification Result
-[**verificationsByEmailGet**](VerificationsApi.md#verificationsByEmailGet) | **GET** /verifications/{email} | Get Email Verification Result
+[**verificationsByEmailDelete**](VerificationsApi.md#verificationsByEmailDelete) | **DELETE** /verifications/{email} | Delete Email Verification
+[**verificationsByEmailGet**](VerificationsApi.md#verificationsByEmailGet) | **GET** /verifications/{email} | Get Email Verification
 [**verificationsByEmailPost**](VerificationsApi.md#verificationsByEmailPost) | **POST** /verifications/{email} | Verify Email
-[**verificationsFilesByIdDelete**](VerificationsApi.md#verificationsFilesByIdDelete) | **DELETE** /verifications/files/{id} | Delete File Verification Result
-[**verificationsFilesByIdResultDownloadGet**](VerificationsApi.md#verificationsFilesByIdResultDownloadGet) | **GET** /verifications/files/{id}/result/download | Download File Verification Result
-[**verificationsFilesByIdResultGet**](VerificationsApi.md#verificationsFilesByIdResultGet) | **GET** /verifications/files/{id}/result | Get Detailed File Verification Result
-[**verificationsFilesByIdVerificationPost**](VerificationsApi.md#verificationsFilesByIdVerificationPost) | **POST** /verifications/files/{id}/verification | Start verification
-[**verificationsFilesPost**](VerificationsApi.md#verificationsFilesPost) | **POST** /verifications/files | Upload File with Emails
-[**verificationsFilesResultGet**](VerificationsApi.md#verificationsFilesResultGet) | **GET** /verifications/files/result | Get Files Verification Results
-[**verificationsGet**](VerificationsApi.md#verificationsGet) | **GET** /verifications | Get Emails Verification Results
+[**verificationsFilesByIdDelete**](VerificationsApi.md#verificationsFilesByIdDelete) | **DELETE** /verifications/files/{id} | Delete Verification File
+[**verificationsFilesByIdDownloadGet**](VerificationsApi.md#verificationsFilesByIdDownloadGet) | **GET** /verifications/files/{id}/download | Get Verification File Download
+[**verificationsFilesByIdGet**](VerificationsApi.md#verificationsFilesByIdGet) | **GET** /verifications/files/{id} | Get Verification File
+[**verificationsFilesByIdResultsGet**](VerificationsApi.md#verificationsFilesByIdResultsGet) | **GET** /verifications/files/{id}/results | List Verification File Results
+[**verificationsFilesByIdStartPost**](VerificationsApi.md#verificationsFilesByIdStartPost) | **POST** /verifications/files/{id}/start | Start Verification File
+[**verificationsFilesGet**](VerificationsApi.md#verificationsFilesGet) | **GET** /verifications/files | List Verification Files
+[**verificationsFilesPost**](VerificationsApi.md#verificationsFilesPost) | **POST** /verifications/files | Upload Verification File
+[**verificationsGet**](VerificationsApi.md#verificationsGet) | **GET** /verifications | List Email Verifications
 
 
 
 ## verificationsByEmailDelete
 
-> verificationsByEmailDelete(email)
+> EmailVerificationApi5Envelope verificationsByEmailDelete(email, opts)
 
-Delete Email Verification Result
+Delete Email Verification
 
-Delete a result with given email if exists. Required Access Level: VerifyEmails
+Permanently deletes the recorded result for one email address. Required Access Level: VerifyEmails
 
 ### Example
 
@@ -37,12 +38,15 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.VerificationsApi();
-let email = "email_example"; // String | Email address to verification
-apiInstance.verificationsByEmailDelete(email, (error, data, response) => {
+let email = "email_example"; // String | Email address whose result to delete.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsByEmailDelete(email, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
-    console.log('API called successfully.');
+    console.log('API called successfully. Returned data: ' + data);
   }
 });
 ```
@@ -52,11 +56,12 @@ apiInstance.verificationsByEmailDelete(email, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email** | **String**| Email address to verification | 
+ **email** | **String**| Email address whose result to delete. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-null (empty response body)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -65,16 +70,16 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 
 ## verificationsByEmailGet
 
-> EmailValidationResult verificationsByEmailGet(email)
+> EmailVerificationApi5Envelope verificationsByEmailGet(email, opts)
 
-Get Email Verification Result
+Get Email Verification
 
-Returns a result of verified email. Required Access Level: ViewVerifyEmails
+Returns the recorded result for one email address. Required Access Level: ViewVerifyEmails
 
 ### Example
 
@@ -88,8 +93,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.VerificationsApi();
-let email = "email_example"; // String | Email address to view verification result of
-apiInstance.verificationsByEmailGet(email, (error, data, response) => {
+let email = "email_example"; // String | Email address whose result to return.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsByEmailGet(email, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -103,11 +111,12 @@ apiInstance.verificationsByEmailGet(email, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email** | **String**| Email address to view verification result of | 
+ **email** | **String**| Email address whose result to return. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**EmailValidationResult**](EmailValidationResult.md)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -116,16 +125,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## verificationsByEmailPost
 
-> EmailValidationResult verificationsByEmailPost(email)
+> EmailVerificationApi5Envelope verificationsByEmailPost(email, opts)
 
 Verify Email
 
-Verify single email address and returns result of verification. Required Access Level: VerifyEmails
+Verifies one email address immediately and records its result for later retrieval. Required Access Level: VerifyEmails
 
 ### Example
 
@@ -139,8 +148,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.VerificationsApi();
-let email = "email_example"; // String | Email address to verify
-apiInstance.verificationsByEmailPost(email, (error, data, response) => {
+let email = "email_example"; // String | Email address to verify.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsByEmailPost(email, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -154,11 +166,12 @@ apiInstance.verificationsByEmailPost(email, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email** | **String**| Email address to verify | 
+ **email** | **String**| Email address to verify. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**EmailValidationResult**](EmailValidationResult.md)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -167,67 +180,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## verificationsFilesByIdDelete
 
-> verificationsFilesByIdDelete(id)
+> VerificationFileApi5Envelope verificationsFilesByIdDelete(id, opts)
 
-Delete File Verification Result
+Delete Verification File
 
-Delete Verification Results if they exist. Required Access Level: VerifyEmails
-
-### Example
-
-```javascript
-import ElasticEmail from '@elasticemail/elasticemail-client';
-let defaultClient = ElasticEmail.ApiClient.instance;
-// Configure API key authorization: apikey
-let apikey = defaultClient.authentications['apikey'];
-apikey.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//apikey.apiKeyPrefix = 'Token';
-
-let apiInstance = new ElasticEmail.VerificationsApi();
-let id = "E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F"; // String | ID of the exported file
-apiInstance.verificationsFilesByIdDelete(id, (error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully.');
-  }
-});
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**| ID of the exported file | 
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-
-## verificationsFilesByIdResultDownloadGet
-
-> File verificationsFilesByIdResultDownloadGet(id)
-
-Download File Verification Result
-
-Download verification results as a ZIP file. Required Access Level: ViewVerifyEmails
+Permanently deletes an uploaded verification file and its results. Required Access Level: VerifyEmails
 
 ### Example
 
@@ -241,63 +203,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.VerificationsApi();
-let id = "id_example"; // String | Verification ID to download
-apiInstance.verificationsFilesByIdResultDownloadGet(id, (error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully. Returned data: ' + data);
-  }
-});
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**| Verification ID to download | 
-
-### Return type
-
-**File**
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/*
-
-
-## verificationsFilesByIdResultGet
-
-> VerificationFileResultDetails verificationsFilesByIdResultGet(id, opts)
-
-Get Detailed File Verification Result
-
-Returns status and results (if verified) of file with given ID. Required Access Level: ViewVerifyEmails
-
-### Example
-
-```javascript
-import ElasticEmail from '@elasticemail/elasticemail-client';
-let defaultClient = ElasticEmail.ApiClient.instance;
-// Configure API key authorization: apikey
-let apikey = defaultClient.authentications['apikey'];
-apikey.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//apikey.apiKeyPrefix = 'Token';
-
-let apiInstance = new ElasticEmail.VerificationsApi();
-let id = "id_example"; // String | ID of the Verification to display status of
+let id = "id_example"; // String | Verification file identifier.
 let opts = {
-  'limit': 56, // Number | Maximum number of returned email verification results
-  'offset': 56 // Number | How many result items should be returned ahead
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.verificationsFilesByIdResultGet(id, opts, (error, data, response) => {
+apiInstance.verificationsFilesByIdDelete(id, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -311,13 +221,12 @@ apiInstance.verificationsFilesByIdResultGet(id, opts, (error, data, response) =>
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **String**| ID of the Verification to display status of | 
- **limit** | **Number**| Maximum number of returned email verification results | [optional] 
- **offset** | **Number**| How many result items should be returned ahead | [optional] 
+ **id** | **String**| Verification file identifier. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**VerificationFileResultDetails**](VerificationFileResultDetails.md)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -326,16 +235,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
-## verificationsFilesByIdVerificationPost
+## verificationsFilesByIdDownloadGet
 
-> verificationsFilesByIdVerificationPost(id)
+> VerificationFileDownloadApi5Envelope verificationsFilesByIdDownloadGet(id, opts)
 
-Start verification
+Get Verification File Download
 
-Start a verification of the previously uploaded file with emails. Required Access Level: VerifyEmails
+Returns the direct ZIP download URL for a completed verification file. This preserves the v5 JSON envelope while the result itself stays binary. Required Access Level: ViewVerifyEmails
 
 ### Example
 
@@ -349,12 +258,15 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.VerificationsApi();
-let id = "id_example"; // String | File ID to start verification
-apiInstance.verificationsFilesByIdVerificationPost(id, (error, data, response) => {
+let id = "id_example"; // String | Completed verification file identifier.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsFilesByIdDownloadGet(id, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
-    console.log('API called successfully.');
+    console.log('API called successfully. Returned data: ' + data);
   }
 });
 ```
@@ -364,11 +276,12 @@ apiInstance.verificationsFilesByIdVerificationPost(id, (error, data, response) =
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **String**| File ID to start verification | 
+ **id** | **String**| Completed verification file identifier. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-null (empty response body)
+[**VerificationFileDownloadApi5Envelope**](VerificationFileDownloadApi5Envelope.md)
 
 ### Authorization
 
@@ -377,16 +290,242 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## verificationsFilesByIdGet
+
+> VerificationFileApi5Envelope verificationsFilesByIdGet(id, opts)
+
+Get Verification File
+
+Returns a verification file&#39;s state. While it is processing, follow poll; when complete, follow the results or download step. Required Access Level: ViewVerifyEmails
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.VerificationsApi();
+let id = "id_example"; // String | Verification file identifier.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsFilesByIdGet(id, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**| Verification file identifier. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## verificationsFilesByIdResultsGet
+
+> EmailVerificationListApi5Envelope verificationsFilesByIdResultsGet(id, opts)
+
+List Verification File Results
+
+Returns a page of verified addresses from a completed verification file. When the file is still processing, follow poll on the empty page. Required Access Level: ViewVerifyEmails
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.VerificationsApi();
+let id = "id_example"; // String | Verification file identifier.
+let opts = {
+  'limit': 50, // Number | Maximum number of result rows to return.
+  'offset': 0, // Number | Number of result rows to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsFilesByIdResultsGet(id, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**| Verification file identifier. | 
+ **limit** | **Number**| Maximum number of result rows to return. | [optional] [default to 50]
+ **offset** | **Number**| Number of result rows to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**EmailVerificationListApi5Envelope**](EmailVerificationListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## verificationsFilesByIdStartPost
+
+> VerificationFileStartApi5Envelope verificationsFilesByIdStartPost(id, opts)
+
+Start Verification File
+
+Starts asynchronous verification of an uploaded file. This consumes verification credits; follow poll until the file completes. Required Access Level: VerifyEmails
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.VerificationsApi();
+let id = "id_example"; // String | Verification file identifier.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsFilesByIdStartPost(id, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**| Verification file identifier. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**VerificationFileStartApi5Envelope**](VerificationFileStartApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## verificationsFilesGet
+
+> VerificationFileListApi5Envelope verificationsFilesGet(opts)
+
+List Verification Files
+
+Returns a page of uploaded verification files. Follow the page.next operation when page.has_more is true. Required Access Level: ViewVerifyEmails
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.VerificationsApi();
+let opts = {
+  'limit': 50, // Number | Maximum number of files to return.
+  'offset': 0, // Number | Number of files to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.verificationsFilesGet(opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **Number**| Maximum number of files to return. | [optional] [default to 50]
+ **offset** | **Number**| Number of files to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**VerificationFileListApi5Envelope**](VerificationFileListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
 
 
 ## verificationsFilesPost
 
-> VerificationFileResult verificationsFilesPost(opts)
+> VerificationFileApi5Envelope verificationsFilesPost(body, opts)
 
-Upload File with Emails
+Upload Verification File
 
-Uploads a CSV file with list of emails that can then be triggered for verification. An &#39;email&#39; column is required. Required Access Level: VerifyEmails
+Uploads a CSV file with an email or e-mail column. Send the file&#39;s raw bytes as the whole request body, then follow the start step. Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: VerifyEmails
 
 ### Example
 
@@ -400,10 +539,12 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.VerificationsApi();
+let body = "/path/to/file"; // File | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. CSV file sent as the raw request body.
 let opts = {
-  'file': "/path/to/file" // File | 
+  'contentDisposition': "contentDisposition_example", // String | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name).
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.verificationsFilesPost(opts, (error, data, response) => {
+apiInstance.verificationsFilesPost(body, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -417,11 +558,13 @@ apiInstance.verificationsFilesPost(opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **file** | **File**|  | [optional] 
+ **body** | **File**| Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. CSV file sent as the raw request body. | 
+ **contentDisposition** | **String**| The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**VerificationFileResult**](VerificationFileResult.md)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -429,64 +572,17 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: multipart/form-data
-- **Accept**: application/json
-
-
-## verificationsFilesResultGet
-
-> [VerificationFileResult] verificationsFilesResultGet()
-
-Get Files Verification Results
-
-Returns a list of uploaded files, their statuses and results. Required Access Level: ViewVerifyEmails
-
-### Example
-
-```javascript
-import ElasticEmail from '@elasticemail/elasticemail-client';
-let defaultClient = ElasticEmail.ApiClient.instance;
-// Configure API key authorization: apikey
-let apikey = defaultClient.authentications['apikey'];
-apikey.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//apikey.apiKeyPrefix = 'Token';
-
-let apiInstance = new ElasticEmail.VerificationsApi();
-apiInstance.verificationsFilesResultGet((error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully. Returned data: ' + data);
-  }
-});
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-[**[VerificationFileResult]**](VerificationFileResult.md)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
+- **Content-Type**: application/octet-stream
+- **Accept**: application/json, application/problem+json
 
 
 ## verificationsGet
 
-> [EmailValidationResult] verificationsGet(opts)
+> EmailVerificationListApi5Envelope verificationsGet(opts)
 
-Get Emails Verification Results
+List Email Verifications
 
-Returns a results of all verified single emails. Required Access Level: ViewVerifyEmails
+Returns a page of the account&#39;s recorded single-email verification results. Required Access Level: ViewVerifyEmails
 
 ### Example
 
@@ -501,8 +597,9 @@ apikey.apiKey = 'YOUR API KEY';
 
 let apiInstance = new ElasticEmail.VerificationsApi();
 let opts = {
-  'limit': 100, // Number | Maximum number of returned items.
-  'offset': 20 // Number | How many items should be returned ahead.
+  'limit': 50, // Number | Maximum number of results to return.
+  'offset': 0, // Number | Number of results to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
 apiInstance.verificationsGet(opts, (error, data, response) => {
   if (error) {
@@ -518,12 +615,13 @@ apiInstance.verificationsGet(opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **Number**| Maximum number of returned items. | [optional] 
- **offset** | **Number**| How many items should be returned ahead. | [optional] 
+ **limit** | **Number**| Maximum number of results to return. | [optional] [default to 50]
+ **offset** | **Number**| Number of results to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**[EmailValidationResult]**](EmailValidationResult.md)
+[**EmailVerificationListApi5Envelope**](EmailVerificationListApi5Envelope.md)
 
 ### Authorization
 
@@ -532,5 +630,5 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 

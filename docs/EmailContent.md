@@ -4,17 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**body** | [**[BodyPart]**](BodyPart.md) | List of e-mail body parts, with user-provided MIME types (text/html, text/plain etc) | [optional] 
-**merge** | **{String: String}** | A key-value collection of custom merge fields, shared between recipients. Should be used in e-mail body like so: {firstname}, {lastname} etc. | [optional] 
-**attachments** | [**[MessageAttachment]**](MessageAttachment.md) | Attachments provided by sending binary data | [optional] 
-**headers** | **{String: String}** | A key-value collection of custom e-mail headers. | [optional] 
-**postback** | **String** | Postback header. | [optional] 
-**envelopeFrom** | **String** | E-mail with an optional name to be used as the envelope from address (e.g.: John Doe &lt;email@domain.com&gt;) | [optional] 
-**from** | **String** | Your e-mail with an optional name (e.g.: John Doe &lt;email@domain.com&gt;) | 
-**replyTo** | **String** | To what addresses should the recipients reply to (e.g. John Doe &lt;email@domain.com&gt;) | [optional] 
-**subject** | **String** | Default subject of email. | [optional] 
-**templateName** | **String** | Name of template. | [optional] 
-**attachFiles** | **[String]** | Names of previously uploaded files that should be sent as downloadable attachments | [optional] 
-**utm** | [**Utm**](Utm.md) |  | [optional] 
+**from** | **String** | The sender, with an optional name, e.g. John Doe &lt;john@example.com&gt;. Its domain must be verified on the account. May be left out when TemplateName names a template that has a sender. | [optional] 
+**replyTo** | **String** | Where replies go, with an optional name, e.g. Support &lt;support@example.com&gt;. | [optional] 
+**subject** | **String** | The subject line. | [optional] 
+**templateName** | **String** | Name of a template on the account to send. Body parts given as well replace the template&#39;s own. | [optional] 
+**body** | [**[EmailBodyPart]**](EmailBodyPart.md) | The body, at most one part of each type. | [optional] 
+**merge** | [**[EmailMergeField]**](EmailMergeField.md) | Merge fields shared by every recipient, used in the content as {name}. | [optional] 
+**headers** | [**[EmailHeader]**](EmailHeader.md) | Custom email headers. | [optional] 
+**postback** | **String** | Value returned in the email&#39;s delivery notifications, to tie them to this send. | [optional] 
+**envelopeFrom** | **String** | The envelope (return-path) sender, with an optional name, when it should differ from From. | [optional] 
+**attachFiles** | **[String]** | Names of files already uploaded to the account, to attach. Files sent with the request itself go as parts of the operation that takes attachments, never here. | [optional] 
+**utm** | [**EmailUtm**](EmailUtm.md) |  | [optional] 
 
 

@@ -45,38 +45,35 @@ Create an instance of ContactsApi that will be used to add contacts.
 const contactsApi = new ElasticEmail.ContactsApi();
 ```
 
-Create an array with new contacts.
+Create an object with new contacts.
 
-You can pass an array with up to 1000 contacts.
+You can pass an array with up to 1000 contacts in `Contacts`.
 
 The `Email` field is mandatory, the rest is optional.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/contactsPost
+Give existing list names in `ListNames`, otherwise contacts won't be added to any list.
+
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/contacts/add-contacts
 
 ```javascript
-const contacts = [{
-    Email: "johnsmith@domain.com",
-    FirstName: "John",
-    LastName: "Smith"
-}];
-```
-
-Specify an existing list name in options, otherwise contacts will be added to all contacts.
-
-```javascript
-const options = {
-    listnames: ["New list"]
+const contacts = {
+    Contacts: [{
+        Email: "johnsmith@domain.com",
+        FirstName: "John",
+        LastName: "Smith"
+    }],
+    ListNames: ["New list"]
 };
 ```
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success message.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success message.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts added.');
@@ -87,7 +84,7 @@ const callback = (error, data, response) => {
 And finally, call `contactsPost` method from the API to add contacts: 
 
 ```javascript
-contactsApi.contactsPost(contacts, options, callback);
+contactsApi.contactsPost(contacts, {}, callback);
 ```
 
 
@@ -106,25 +103,24 @@ const apikey = client.authentications['apikey'];
 apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
 
 const contactsApi = new ElasticEmail.ContactsApi()
-const contacts = [{
-    Email: "johnsmith@domain.com",
-    FirstName: "John",
-    LastName: "Smith"
-}];
-
-const options = {
-    listnames: ["New list"]
+const contacts = {
+    Contacts: [{
+        Email: "johnsmith@domain.com",
+        FirstName: "John",
+        LastName: "Smith"
+    }],
+    ListNames: ["New list"]
 };
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('Contacts added.');
     }
 };
-contactsApi.contactsPost(contacts, options, callback);
+contactsApi.contactsPost(contacts, {}, callback);
 ```
 
 ## Run the code

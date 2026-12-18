@@ -27,7 +27,7 @@ const emailData = {
     Content: {
         Body: [
             {
-                ContentType: "HTML",
+                ContentType: "Html",
                 Charset: "utf-8",
                 Content: "<strong>Mail content.<strong>"
             },
@@ -47,9 +47,9 @@ const idempotencyKey = randomUUID();
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
-        console.log(`Email sent. TransactionID: ${data.TransactionID}`);
+        console.log(`Email sent. TransactionID: ${data.data.TransactionId}`);
         console.log(`Idempotency-Key: ${idempotencyKey}`);
     }
 };

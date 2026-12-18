@@ -21,15 +21,15 @@ const emailData = {
     Recipients: [
         {
             Email: "johnsmith@domain.com",
-            Fields: {
-                name: "John"
-            }
+            Fields: [
+                { Name: "name", Value: "John" }
+            ]
         }
     ],
     Content: {
         Body: [
             {
-                ContentType: "HTML",
+                ContentType: "Html",
                 Charset: "utf-8",
                 Content: "<strong>Hi {name}!<strong>"
             },
@@ -49,10 +49,10 @@ const idempotencyKey = randomUUID();
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        console.log(`Email sent. TransactionID: ${data.TransactionID}, Idempotency-Key: ${idempotencyKey}`);
+        console.log(`Email sent. TransactionID: ${data.data.TransactionId}, Idempotency-Key: ${idempotencyKey}`);
     }
 };
 emailsApi.emailsPost(emailData, { idempotencyKey }, callback);

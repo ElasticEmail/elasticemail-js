@@ -1,24 +1,26 @@
 # ElasticEmail.EmailsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**emailsByMsgidViewGet**](EmailsApi.md#emailsByMsgidViewGet) | **GET** /emails/{msgid}/view | View Email
-[**emailsByTransactionidStatusGet**](EmailsApi.md#emailsByTransactionidStatusGet) | **GET** /emails/{transactionid}/status | Get Status
-[**emailsMergefilePost**](EmailsApi.md#emailsMergefilePost) | **POST** /emails/mergefile | Send Bulk Emails CSV
-[**emailsPost**](EmailsApi.md#emailsPost) | **POST** /emails | Send Bulk Emails
+[**emailsByMessageidViewGet**](EmailsApi.md#emailsByMessageidViewGet) | **GET** /emails/{messageId}/view | View Email
+[**emailsByTransactionidStatusGet**](EmailsApi.md#emailsByTransactionidStatusGet) | **GET** /emails/{transactionId}/status | Get Send Status
+[**emailsMergeFilePost**](EmailsApi.md#emailsMergeFilePost) | **POST** /emails/merge-file | Send Email To A CSV File
+[**emailsPost**](EmailsApi.md#emailsPost) | **POST** /emails | Send Bulk Email
 [**emailsTransactionalPost**](EmailsApi.md#emailsTransactionalPost) | **POST** /emails/transactional | Send Transactional Email
+[**emailsTransactionalWithAttachmentsPost**](EmailsApi.md#emailsTransactionalWithAttachmentsPost) | **POST** /emails/transactional/with-attachments | Send Transactional Email With Attachments
+[**emailsWithAttachmentsPost**](EmailsApi.md#emailsWithAttachmentsPost) | **POST** /emails/with-attachments | Send Bulk Email With Attachments
 
 
 
-## emailsByMsgidViewGet
+## emailsByMessageidViewGet
 
-> EmailData emailsByMsgidViewGet(msgid)
+> EmailMessageApi5Envelope emailsByMessageidViewGet(messageId, opts)
 
 View Email
 
-Returns email details for viewing or rendering. Required Access Level: None
+Returns one sent email: its content, the files it carried and what happened to it. The content of older emails is no longer kept. Required Access Level: ViewReports
 
 ### Example
 
@@ -32,8 +34,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.EmailsApi();
-let msgid = "msgid_example"; // String | Message identifier
-apiInstance.emailsByMsgidViewGet(msgid, (error, data, response) => {
+let messageId = "messageId_example"; // String | The email's message id, as a single-recipient send or the status operation returns it.
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.emailsByMessageidViewGet(messageId, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -47,11 +52,12 @@ apiInstance.emailsByMsgidViewGet(msgid, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **msgid** | **String**| Message identifier | 
+ **messageId** | **String**| The email&#39;s message id, as a single-recipient send or the status operation returns it. | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**EmailData**](EmailData.md)
+[**EmailMessageApi5Envelope**](EmailMessageApi5Envelope.md)
 
 ### Authorization
 
@@ -60,16 +66,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## emailsByTransactionidStatusGet
 
-> EmailJobStatus emailsByTransactionidStatusGet(transactionid, opts)
+> EmailTransactionStatusApi5Envelope emailsByTransactionidStatusGet(transactionId, opts)
 
-Get Status
+Get Send Status
 
-Get status details of an email transaction. Required Access Level: ViewReports
+Says what has happened to a send: how far it has got, how many emails were delivered, and which recipients were not delivered and why. While the send is still going, the response&#39;s poll says when to ask again. Required Access Level: ViewReports
 
 ### Example
 
@@ -83,20 +89,13 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.EmailsApi();
-let transactionid = "transactionid_example"; // String | Transaction identifier
+let transactionId = "transactionId_example"; // String | The TransactionId the send returned.
 let opts = {
-  'showFailed': false, // Boolean | Include Bounced email addresses.
-  'showSent': false, // Boolean | Include Sent email addresses.
-  'showDelivered': false, // Boolean | Include all delivered email addresses.
-  'showPending': false, // Boolean | Include Ready to send email addresses.
-  'showOpened': false, // Boolean | Include Opened email addresses.
-  'showClicked': false, // Boolean | Include Clicked email addresses.
-  'showAbuse': false, // Boolean | Include Reported as abuse email addresses.
-  'showUnsubscribed': false, // Boolean | Include Unsubscribed email addresses.
-  'showErrors': false, // Boolean | Include error messages for bounced emails.
-  'showMessageIDs': false // Boolean | Include all MessageIDs for this transaction
+  'includeRecipients': false, // Boolean | Whether to list the addresses behind each count.
+  'includeMessageIds': false, // Boolean | Whether to list the message id of every email in the send.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.emailsByTransactionidStatusGet(transactionid, opts, (error, data, response) => {
+apiInstance.emailsByTransactionidStatusGet(transactionId, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -110,21 +109,14 @@ apiInstance.emailsByTransactionidStatusGet(transactionid, opts, (error, data, re
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **transactionid** | **String**| Transaction identifier | 
- **showFailed** | **Boolean**| Include Bounced email addresses. | [optional] [default to false]
- **showSent** | **Boolean**| Include Sent email addresses. | [optional] [default to false]
- **showDelivered** | **Boolean**| Include all delivered email addresses. | [optional] [default to false]
- **showPending** | **Boolean**| Include Ready to send email addresses. | [optional] [default to false]
- **showOpened** | **Boolean**| Include Opened email addresses. | [optional] [default to false]
- **showClicked** | **Boolean**| Include Clicked email addresses. | [optional] [default to false]
- **showAbuse** | **Boolean**| Include Reported as abuse email addresses. | [optional] [default to false]
- **showUnsubscribed** | **Boolean**| Include Unsubscribed email addresses. | [optional] [default to false]
- **showErrors** | **Boolean**| Include error messages for bounced emails. | [optional] [default to false]
- **showMessageIDs** | **Boolean**| Include all MessageIDs for this transaction | [optional] [default to false]
+ **transactionId** | **String**| The TransactionId the send returned. | 
+ **includeRecipients** | **Boolean**| Whether to list the addresses behind each count. | [optional] [default to false]
+ **includeMessageIds** | **Boolean**| Whether to list the message id of every email in the send. | [optional] [default to false]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**EmailJobStatus**](EmailJobStatus.md)
+[**EmailTransactionStatusApi5Envelope**](EmailTransactionStatusApi5Envelope.md)
 
 ### Authorization
 
@@ -133,16 +125,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
-## emailsMergefilePost
+## emailsMergeFilePost
 
-> EmailSend emailsMergefilePost(mergeEmailPayload, opts)
+> EmailSendResultApi5Envelope emailsMergeFilePost(message, files, opts)
 
-Send Bulk Emails CSV
+Send Email To A CSV File
 
-Send to a list of contacts submitted in a CSV data file. The first column in the CSV must be the email address and the CSV must contain a header row. Additional fields can be included with a named header row and can be merged with the template using {merge} tags in the content.                           Example CSV:                           email, firstname, lastname              test1@gmail.com, michael, smith              test2@gmail.com, janet, smith                           Merge file must not be empty. Required Access Level: SendHttp
+Sends the email separately to each recipient listed in a CSV file sent with the request, each copy merged with the fields of the recipient&#39;s row. The CSV is the &#39;files&#39; part whose file name the message gives as MergeFileName; any other files are attached. The response says the send was accepted; follow its poll to learn whether it was delivered. Send the request as multipart/form-data, not JSON: first a &#39;message&#39; part holding the JSON metadata, then one &#39;files&#39; part per file, carrying the file&#39;s raw bytes rather than base64. Required Access Level: SendHttp
 
 ### Example
 
@@ -156,11 +148,13 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.EmailsApi();
-let mergeEmailPayload = new ElasticEmail.MergeEmailPayload(); // MergeEmailPayload | Email data
+let message = new ElasticEmail.MergeFileEmail(); // MergeFileEmail | 
+let files = ["null"]; // [File] | The CSV of recipients, then any files to attach, one part per file, each with a file name.
 let opts = {
-  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b" // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b", // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.emailsMergefilePost(mergeEmailPayload, opts, (error, data, response) => {
+apiInstance.emailsMergeFilePost(message, files, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -174,12 +168,14 @@ apiInstance.emailsMergefilePost(mergeEmailPayload, opts, (error, data, response)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **mergeEmailPayload** | [**MergeEmailPayload**](MergeEmailPayload.md)| Email data | 
+ **message** | [**MergeFileEmail**](MergeFileEmail.md)|  | 
+ **files** | **[File]**| The CSV of recipients, then any files to attach, one part per file, each with a file name. | 
  **idempotencyKey** | **String**| Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**EmailSend**](EmailSend.md)
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
 
 ### Authorization
 
@@ -187,17 +183,17 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
-- **Accept**: application/json
+- **Content-Type**: multipart/form-data
+- **Accept**: application/json, application/problem+json
 
 
 ## emailsPost
 
-> EmailSend emailsPost(emailMessageData, opts)
+> EmailSendResultApi5Envelope emailsPost(bulkEmail, opts)
 
-Send Bulk Emails
+Send Bulk Email
 
-Send bulk merge email. Required Access Level: SendHttp
+Sends the email separately to each recipient, each copy merged with that recipient&#39;s fields. The response says the send was accepted; follow its poll to learn whether it was delivered. To attach files sent with the request, use /emails/with-attachments, which takes the same message as multipart/form-data. Required Access Level: SendHttp
 
 ### Example
 
@@ -211,11 +207,12 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.EmailsApi();
-let emailMessageData = new ElasticEmail.EmailMessageData(); // EmailMessageData | Email data
+let bulkEmail = new ElasticEmail.BulkEmail(); // BulkEmail | The email to send.
 let opts = {
-  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b" // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b", // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.emailsPost(emailMessageData, opts, (error, data, response) => {
+apiInstance.emailsPost(bulkEmail, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -229,12 +226,13 @@ apiInstance.emailsPost(emailMessageData, opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **emailMessageData** | [**EmailMessageData**](EmailMessageData.md)| Email data | 
+ **bulkEmail** | [**BulkEmail**](BulkEmail.md)| The email to send. | 
  **idempotencyKey** | **String**| Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**EmailSend**](EmailSend.md)
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
 
 ### Authorization
 
@@ -243,16 +241,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## emailsTransactionalPost
 
-> EmailSend emailsTransactionalPost(emailTransactionalMessageData, opts)
+> EmailSendResultApi5Envelope emailsTransactionalPost(transactionalEmail, opts)
 
 Send Transactional Email
 
-Send transactional emails (recipients will be known to each other). Required Access Level: SendHttp
+Sends one email to a few recipients who all see one another. The response says the send was accepted; follow its poll to learn whether it was delivered. To attach files sent with the request, use the operation at /emails/transactional/with-attachments, which takes the same message as multipart/form-data. Required Access Level: SendHttp
 
 ### Example
 
@@ -266,11 +264,12 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.EmailsApi();
-let emailTransactionalMessageData = new ElasticEmail.EmailTransactionalMessageData(); // EmailTransactionalMessageData | Email data
+let transactionalEmail = new ElasticEmail.TransactionalEmail(); // TransactionalEmail | The email to send.
 let opts = {
-  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b" // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b", // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
 };
-apiInstance.emailsTransactionalPost(emailTransactionalMessageData, opts, (error, data, response) => {
+apiInstance.emailsTransactionalPost(transactionalEmail, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -284,12 +283,13 @@ apiInstance.emailsTransactionalPost(emailTransactionalMessageData, opts, (error,
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **emailTransactionalMessageData** | [**EmailTransactionalMessageData**](EmailTransactionalMessageData.md)| Email data | 
+ **transactionalEmail** | [**TransactionalEmail**](TransactionalEmail.md)| The email to send. | 
  **idempotencyKey** | **String**| Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**EmailSend**](EmailSend.md)
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
 
 ### Authorization
 
@@ -298,5 +298,123 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
+
+
+## emailsTransactionalWithAttachmentsPost
+
+> EmailSendResultApi5Envelope emailsTransactionalWithAttachmentsPost(message, attachments, opts)
+
+Send Transactional Email With Attachments
+
+Sends one email to a few recipients who all see one another, with files attached. The response says the send was accepted; follow its poll to learn whether it was delivered. Without files to send, use /emails/transactional, which takes the same message as JSON. Send the request as multipart/form-data, not JSON: first a &#39;message&#39; part holding the JSON metadata, then one &#39;attachments&#39; part per file, carrying the file&#39;s raw bytes rather than base64. Required Access Level: SendHttp
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.EmailsApi();
+let message = new ElasticEmail.TransactionalEmail(); // TransactionalEmail | 
+let attachments = ["null"]; // [File] | The files to attach, one part per file, each with a file name.
+let opts = {
+  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b", // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.emailsTransactionalWithAttachmentsPost(message, attachments, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **message** | [**TransactionalEmail**](TransactionalEmail.md)|  | 
+ **attachments** | **[File]**| The files to attach, one part per file, each with a file name. | 
+ **idempotencyKey** | **String**| Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
+- **Accept**: application/json, application/problem+json
+
+
+## emailsWithAttachmentsPost
+
+> EmailSendResultApi5Envelope emailsWithAttachmentsPost(message, attachments, opts)
+
+Send Bulk Email With Attachments
+
+Sends the email separately to each recipient, each copy merged with that recipient&#39;s fields, with files attached. The response says the send was accepted; follow its poll to learn whether it was delivered. Without files to send, use /emails, which takes the same message as JSON. Send the request as multipart/form-data, not JSON: first a &#39;message&#39; part holding the JSON metadata, then one &#39;attachments&#39; part per file, carrying the file&#39;s raw bytes rather than base64. Required Access Level: SendHttp
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.EmailsApi();
+let message = new ElasticEmail.BulkEmail(); // BulkEmail | 
+let attachments = ["null"]; // [File] | The files to attach, one part per file, each with a file name.
+let opts = {
+  'idempotencyKey': "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b", // String | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.emailsWithAttachmentsPost(message, attachments, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **message** | [**BulkEmail**](BulkEmail.md)|  | 
+ **attachments** | **[File]**| The files to attach, one part per file, each with a file name. | 
+ **idempotencyKey** | **String**| Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**EmailSendResultApi5Envelope**](EmailSendResultApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
+- **Accept**: application/json, application/problem+json
 

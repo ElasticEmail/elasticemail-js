@@ -17,15 +17,15 @@ apikey.apiKey = process.env.ELASTICEMAIL_API_KEY;
  */
 const statisticsApi = new ElasticEmail.StatisticsApi();
 const pageinationOptions = {
-    limit: 0,
+    limit: 50,
     offset: 0,
 };
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
-        data.forEach((campaign) => {
+        data.data.forEach((campaign) => {
             console.log(JSON.stringify(campaign));
         });
     }

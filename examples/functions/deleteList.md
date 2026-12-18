@@ -47,7 +47,7 @@ const listsApi = new ElasticEmail.ListsApi();
 
 The only thing needed is a list name.
 
-> Find out more by checking our API's documentation: https://elasticemail.com/developers/api-documentation/rest-api#operation/listsByNameDelete
+> Find out more by checking our API's documentation: https://docs.elasticemail.com/docs/api-reference/v5/lists/delete-list
 
 ```javascript
 const listName = 'Best contacts';
@@ -55,12 +55,12 @@ const listName = 'Best contacts';
 
 Create a callback function that will be called when response comes back.
 
-In case of error it will display error details, otherwise it will display a success messages.
+In case of error it will display the HTTP status and the error `code`, otherwise it will display a success messages.
 
 ```javascript
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('List deleted');
@@ -68,10 +68,10 @@ const callback = (error, data, response) => {
 };
 ```
 
-And finally, call `listsByNameDelete` method from the API to delete a list: 
+And finally, call `listsByListnameDelete` method from the API to delete a list: 
 
 ```javascript
-listsApi.listsByNameDelete(listName, callback);
+listsApi.listsByListnameDelete(listName, {}, callback);
 ```
 
 
@@ -94,13 +94,13 @@ const listName = 'Best contacts';
 
 const callback = (error, data, response) => {
     if (error) {
-        console.error(error);
+        console.error(`Elastic Email API error ${error.status}: ${error.response?.body?.code}`);
     } else {
         console.log('API called successfully.');
         console.log('List deleted');
     }
 };
-listsApi.listsByNameDelete(listName, callback);
+listsApi.listsByListnameDelete(listName, {}, callback);
 ```
 
 ## Run the code

@@ -1,27 +1,28 @@
 # ElasticEmail.DomainsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**domainsByDomainDelete**](DomainsApi.md#domainsByDomainDelete) | **DELETE** /domains/{domain} | Delete Domain
+[**domainsByDomainDkimPost**](DomainsApi.md#domainsByDomainDkimPost) | **POST** /domains/{domain}/dkim | Generate DKIM Keys
 [**domainsByDomainGet**](DomainsApi.md#domainsByDomainGet) | **GET** /domains/{domain} | Load Domain
 [**domainsByDomainPut**](DomainsApi.md#domainsByDomainPut) | **PUT** /domains/{domain} | Update Domain
-[**domainsByDomainRestrictedGet**](DomainsApi.md#domainsByDomainRestrictedGet) | **GET** /domains/{domain}/restricted | Check for domain restriction
+[**domainsByDomainRestrictedGet**](DomainsApi.md#domainsByDomainRestrictedGet) | **GET** /domains/{domain}/restricted | Check Domain Restriction
 [**domainsByDomainVerificationPut**](DomainsApi.md#domainsByDomainVerificationPut) | **PUT** /domains/{domain}/verification | Verify Domain
-[**domainsByEmailDefaultPatch**](DomainsApi.md#domainsByEmailDefaultPatch) | **PATCH** /domains/{email}/default | Set Default
-[**domainsGet**](DomainsApi.md#domainsGet) | **GET** /domains | Load Domains
+[**domainsByEmailDefaultPatch**](DomainsApi.md#domainsByEmailDefaultPatch) | **PATCH** /domains/{email}/default | Set Default Sender
+[**domainsGet**](DomainsApi.md#domainsGet) | **GET** /domains | List Domains
 [**domainsPost**](DomainsApi.md#domainsPost) | **POST** /domains | Add Domain
 
 
 
 ## domainsByDomainDelete
 
-> domainsByDomainDelete(domain)
+> DomainDetailsApi5Envelope domainsByDomainDelete(domain, opts)
 
 Delete Domain
 
-Deletes configured domain from Account. Required Access Level: ModifySettings
+Removes the domain from the account, along with any tracking certificate it holds. Required Access Level: ModifySettings
 
 ### Example
 
@@ -35,12 +36,15 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.DomainsApi();
-let domain = "domain_example"; // String | Name of the given domain
-apiInstance.domainsByDomainDelete(domain, (error, data, response) => {
+let domain = "domain_example"; // String | Domain name, e.g. example.com
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsByDomainDelete(domain, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
-    console.log('API called successfully.');
+    console.log('API called successfully. Returned data: ' + data);
   }
 });
 ```
@@ -50,11 +54,12 @@ apiInstance.domainsByDomainDelete(domain, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain** | **String**| Name of the given domain | 
+ **domain** | **String**| Domain name, e.g. example.com | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-null (empty response body)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -63,16 +68,73 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## domainsByDomainDkimPost
+
+> DomainDkimRecordApi5Envelope domainsByDomainDkimPost(domain, opts)
+
+Generate DKIM Keys
+
+Generates a DKIM key pair for the domain and returns the record to publish. A domain added without one needs this before it can be DKIM signed. Required Access Level: ModifySettings
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.DomainsApi();
+let domain = "domain_example"; // String | Domain name, e.g. example.com
+let opts = {
+  'selector': "'api'", // String | DKIM selector the record is published under. Defaults to \"api\".
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsByDomainDkimPost(domain, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain** | **String**| Domain name, e.g. example.com | 
+ **selector** | **String**| DKIM selector the record is published under. Defaults to \&quot;api\&quot;. | [optional] [default to &#39;api&#39;]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**DomainDkimRecordApi5Envelope**](DomainDkimRecordApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
 
 
 ## domainsByDomainGet
 
-> DomainData domainsByDomainGet(domain)
+> DomainDetailsApi5Envelope domainsByDomainGet(domain, opts)
 
 Load Domain
 
-Retrieve a domain configured for this Account. Required Access Level: ViewSettings
+Returns a domain configured for the account, including which DNS records still need fixing. Required Access Level: ViewSettings
 
 ### Example
 
@@ -86,8 +148,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.DomainsApi();
-let domain = "domain_example"; // String | Name of the given domain
-apiInstance.domainsByDomainGet(domain, (error, data, response) => {
+let domain = "domain_example"; // String | Domain name, e.g. example.com
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsByDomainGet(domain, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -101,11 +166,12 @@ apiInstance.domainsByDomainGet(domain, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain** | **String**| Name of the given domain | 
+ **domain** | **String**| Domain name, e.g. example.com | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**DomainData**](DomainData.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -114,16 +180,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## domainsByDomainPut
 
-> DomainDetail domainsByDomainPut(domain, domainUpdatePayload)
+> DomainDetailsApi5Envelope domainsByDomainPut(domain, domainToUpdate, opts)
 
 Update Domain
 
-Updates the specified domain. Required Access Level: ModifySettings
+Updates the domain&#39;s bounce handling and tracking certificate. Required Access Level: ModifySettings
 
 ### Example
 
@@ -137,9 +203,12 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.DomainsApi();
-let domain = "domain_example"; // String | Name of the given domain
-let domainUpdatePayload = new ElasticEmail.DomainUpdatePayload(); // DomainUpdatePayload | Updated Domain resource
-apiInstance.domainsByDomainPut(domain, domainUpdatePayload, (error, data, response) => {
+let domain = "domain_example"; // String | Domain name, e.g. example.com
+let domainToUpdate = new ElasticEmail.DomainToUpdate(); // DomainToUpdate | Values to apply
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsByDomainPut(domain, domainToUpdate, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -153,12 +222,13 @@ apiInstance.domainsByDomainPut(domain, domainUpdatePayload, (error, data, respon
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain** | **String**| Name of the given domain | 
- **domainUpdatePayload** | [**DomainUpdatePayload**](DomainUpdatePayload.md)| Updated Domain resource | 
+ **domain** | **String**| Domain name, e.g. example.com | 
+ **domainToUpdate** | [**DomainToUpdate**](DomainToUpdate.md)| Values to apply | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**DomainDetail**](DomainDetail.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -167,16 +237,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## domainsByDomainRestrictedGet
 
-> Boolean domainsByDomainRestrictedGet(domain)
+> DomainRestrictionApi5Envelope domainsByDomainRestrictedGet(domain, opts)
 
-Check for domain restriction
+Check Domain Restriction
 
-Checking if domain is from free provider, or restricted. Required Access Level: ViewSettings
+Says whether a domain may be used as a sending domain at all, before trying to add it. Free providers such as gmail.com are restricted. Required Access Level: ViewSettings
 
 ### Example
 
@@ -190,8 +260,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.DomainsApi();
-let domain = "domain_example"; // String | Name of the given domain
-apiInstance.domainsByDomainRestrictedGet(domain, (error, data, response) => {
+let domain = "domain_example"; // String | Domain name, e.g. example.com
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsByDomainRestrictedGet(domain, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -205,11 +278,12 @@ apiInstance.domainsByDomainRestrictedGet(domain, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain** | **String**| Name of the given domain | 
+ **domain** | **String**| Domain name, e.g. example.com | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-**Boolean**
+[**DomainRestrictionApi5Envelope**](DomainRestrictionApi5Envelope.md)
 
 ### Authorization
 
@@ -218,16 +292,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## domainsByDomainVerificationPut
 
-> DomainData domainsByDomainVerificationPut(domain, body)
+> DomainDetailsApi5Envelope domainsByDomainVerificationPut(domain, opts)
 
 Verify Domain
 
-Verifies that required DNS records exist for specified domain. Required Access Level: ModifySettings
+Re-checks the domain&#39;s DNS records and returns what is still missing. Call it after publishing the records; verification is not automatic. Required Access Level: ModifySettings
 
 ### Example
 
@@ -241,9 +315,12 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.DomainsApi();
-let domain = "domain_example"; // String | Name of the given domain
-let body = "body_example"; // String | Tracking type used in the Tracking verification
-apiInstance.domainsByDomainVerificationPut(domain, body, (error, data, response) => {
+let domain = "domain_example"; // String | Domain name, e.g. example.com
+let opts = {
+  'trackingType': new ElasticEmail.DomainTrackingType(), // DomainTrackingType | Tracking set-up to verify against
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsByDomainVerificationPut(domain, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -257,12 +334,13 @@ apiInstance.domainsByDomainVerificationPut(domain, body, (error, data, response)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain** | **String**| Name of the given domain | 
- **body** | **String**| Tracking type used in the Tracking verification | 
+ **domain** | **String**| Domain name, e.g. example.com | 
+ **trackingType** | [**DomainTrackingType**](.md)| Tracking set-up to verify against | [optional] 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**DomainData**](DomainData.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -270,17 +348,17 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
-- **Accept**: application/json
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
 
 
 ## domainsByEmailDefaultPatch
 
-> DomainDetail domainsByEmailDefaultPatch(email)
+> DomainDetailsApi5Envelope domainsByEmailDefaultPatch(email, opts)
 
-Set Default
+Set Default Sender
 
-Sets a verified email address as default sender. Required Access Level: ModifySettings
+Makes this address the account&#39;s default sender. Its domain must already be verified on the account. Required Access Level: ModifySettings
 
 ### Example
 
@@ -294,8 +372,11 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.DomainsApi();
-let email = "email_example"; // String | Default email sender, example: mail@yourdomain.com
-apiInstance.domainsByEmailDefaultPatch(email, (error, data, response) => {
+let email = "email_example"; // String | Address to send from by default, e.g. mail@example.com
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsByEmailDefaultPatch(email, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -309,11 +390,12 @@ apiInstance.domainsByEmailDefaultPatch(email, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email** | **String**| Default email sender, example: mail@yourdomain.com | 
+ **email** | **String**| Address to send from by default, e.g. mail@example.com | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**DomainDetail**](DomainDetail.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -322,63 +404,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 
 ## domainsGet
 
-> [DomainDetail] domainsGet()
+> DomainDetailsListApi5Envelope domainsGet(opts)
 
-Load Domains
+List Domains
 
-Returns a list of all domains configured for this Account. Required Access Level: ViewSettings
-
-### Example
-
-```javascript
-import ElasticEmail from '@elasticemail/elasticemail-client';
-let defaultClient = ElasticEmail.ApiClient.instance;
-// Configure API key authorization: apikey
-let apikey = defaultClient.authentications['apikey'];
-apikey.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//apikey.apiKeyPrefix = 'Token';
-
-let apiInstance = new ElasticEmail.DomainsApi();
-apiInstance.domainsGet((error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully. Returned data: ' + data);
-  }
-});
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-[**[DomainDetail]**](DomainDetail.md)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
-## domainsPost
-
-> DomainDetail domainsPost(domainPayload)
-
-Add Domain
-
-Add new domain to Account. Required Access Level: ModifySettings
+Returns every domain configured for the account, each with the state of its DNS records. Required Access Level: ViewSettings
 
 ### Example
 
@@ -392,8 +427,12 @@ apikey.apiKey = 'YOUR API KEY';
 //apikey.apiKeyPrefix = 'Token';
 
 let apiInstance = new ElasticEmail.DomainsApi();
-let domainPayload = new ElasticEmail.DomainPayload(); // DomainPayload | Domain to add
-apiInstance.domainsPost(domainPayload, (error, data, response) => {
+let opts = {
+  'limit': 50, // Number | How many domains to return.
+  'offset': 0, // Number | How many domains to skip.
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsGet(opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -407,11 +446,68 @@ apiInstance.domainsPost(domainPayload, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domainPayload** | [**DomainPayload**](DomainPayload.md)| Domain to add | 
+ **limit** | **Number**| How many domains to return. | [optional] [default to 50]
+ **offset** | **Number**| How many domains to skip. | [optional] [default to 0]
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
 
 ### Return type
 
-[**DomainDetail**](DomainDetail.md)
+[**DomainDetailsListApi5Envelope**](DomainDetailsListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+
+## domainsPost
+
+> DomainDetailsApi5Envelope domainsPost(domainToAdd, opts)
+
+Add Domain
+
+Adds a sending domain to the account. The domain cannot send until its DNS records are published and verified, which the response&#39;s blockers and next steps describe. Required Access Level: ModifySettings
+
+### Example
+
+```javascript
+import ElasticEmail from '@elasticemail/elasticemail-client';
+let defaultClient = ElasticEmail.ApiClient.instance;
+// Configure API key authorization: apikey
+let apikey = defaultClient.authentications['apikey'];
+apikey.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//apikey.apiKeyPrefix = 'Token';
+
+let apiInstance = new ElasticEmail.DomainsApi();
+let domainToAdd = new ElasticEmail.DomainToAdd(); // DomainToAdd | Domain to add
+let opts = {
+  'xElasticEmailImpersonateAs': "xElasticEmailImpersonateAs_example" // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+};
+apiInstance.domainsPost(domainToAdd, opts, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domainToAdd** | [**DomainToAdd**](DomainToAdd.md)| Domain to add | 
+ **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] 
+
+### Return type
+
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -420,5 +516,5 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
